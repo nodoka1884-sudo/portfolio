@@ -7,15 +7,15 @@ import "../../styles/work.css";
 <Layout>
   <main>
     <div class="top-img">
-      <img src="/imgs/2022konseki/2_program.png" alt="痕跡のダイヤグラム" />
+      <img src={`${import.meta.env.BASE_URL}imgs/2022konseki/2_program.png`} alt="痕跡のダイヤグラム" />
     </div>
 
     <div class="title">
       <h1>痕跡のダイヤグラム</h1>
       <h2 class="en-title">Diagram of Remnants</h2>
       <div class="tags">
-        <a href="/?tag=diagram"><span class="tag">diagram</span></a>
-        <a href="/?tag=programming"><span class="tag">programming</span></a>
+        <a href={`${import.meta.env.BASE_URL}?tag=diagram`}><span class="tag">diagram</span></a>
+        <a href={`${import.meta.env.BASE_URL}?tag=programming`}><span class="tag">programming</span></a>
       </div>
       <p class="date">2020.12</p>
     </div>
@@ -45,9 +45,9 @@ import "../../styles/work.css";
         </p>
       </div>
       <div class="work-imgs">
-        <img src="/imgs/2022konseki/1_zentai.png" alt="a" />
+        <img src={`${import.meta.env.BASE_URL}imgs/2022konseki/1_zentai.png`} alt="a" />
         <iframe
-          src="/works/my-sketch/diagram_konseki_1230/index.html"
+          src={`${import.meta.env.BASE_URL}works/my-sketch/diagram_konseki_1230/index.html`}
           style="width: 100%; height: auto; border: none;"
           title="konseki"
           id="sketch-frame"

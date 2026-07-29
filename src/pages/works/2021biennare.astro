@@ -8,7 +8,7 @@ import "../../styles/work.css";
   <main>
     <div class="top-img">
       <img
-        src="/imgs/2021biennare/1_zentai.png"
+        src={`${import.meta.env.BASE_URL}imgs/2021biennare/1_zentai.png`}
         alt="天に測られ、量が地となる"
       />
     </div>
@@ -16,8 +16,8 @@ import "../../styles/work.css";
       <h1>天に測られ、量が地となる</h1>
       <h2 class="en-title">Measuring Heaven and Earth</h2>
       <div class="tags">
-        <a href="/?tag=diagram"><span class="tag">diagram</span></a>
-        <a href="/?tag=programming"><span class="tag">programming</span></a>
+        <a href={`${import.meta.env.BASE_URL}?tag=diagram`}><span class="tag">diagram</span></a>
+        <a href={`${import.meta.env.BASE_URL}?tag=programming`}><span class="tag">programming</span></a>
       </div>
       <p class="date">2021.07</p>
     </div>
@@ -66,8 +66,8 @@ import "../../styles/work.css";
         </div>
       </div>
       <div class="work-imgs">
-        <img src="/imgs/2021biennare/0_samune.jpg" alt="a" />
-        <img src="/imgs/2021biennare/2_chirashi.jpg" alt="a" />
+        <img src={`${import.meta.env.BASE_URL}imgs/2021biennare/0_samune.jpg`} alt="a" />
+        <img src={`${import.meta.env.BASE_URL}imgs/2021biennare/2_chirashi.jpg`} alt="a" />
       </div>
     </section>
   </main>

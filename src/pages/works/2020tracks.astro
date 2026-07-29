@@ -8,7 +8,7 @@ import "../../styles/work.css";
   <main>
     <div class="top-img">
       <img
-        src="/imgs/2020tracks/1_zentai.png"
+        src={`${import.meta.env.BASE_URL}imgs/2020tracks/1_zentai.png`}
         alt="Track’s『Inside Outside』"
       />
     </div>
@@ -17,10 +17,10 @@ import "../../styles/work.css";
       <h1>Track’s『Inside Outside』</h1>
       <h2 class="en-title">Track’s “Inside Outside”</h2>
       <div class="tags">
-        <a href="/?tag=graphic design"
+        <a href={`${import.meta.env.BASE_URL}?tag=graphic design`}
           ><span class="tag">graphic design</span></a
         >
-        <a href="/?tag=illustration"><span class="tag">illustration</span></a>
+        <a href={`${import.meta.env.BASE_URL}?tag=illustration`}><span class="tag">illustration</span></a>
       </div>
       <p class="date">2020.05</p>
     </div>
@@ -45,7 +45,7 @@ import "../../styles/work.css";
         </div>
       </div>
       <div class="work-imgs">
-        <img src="/imgs/2020tracks/2_kiritoti.png" alt="a" />
+        <img src={`${import.meta.env.BASE_URL}imgs/2020tracks/2_kiritoti.png`} alt="a" />
       </div>
     </section>
   </main>

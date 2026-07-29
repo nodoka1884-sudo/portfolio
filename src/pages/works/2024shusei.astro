@@ -8,7 +8,7 @@ import "../../styles/work.css";
   <main>
     <div class="top-img">
       <img
-        src="/imgs/20240114_shusei/0_zentai.png"
+        src={`${import.meta.env.BASE_URL}imgs/20240114_shusei/0_zentai.png`}
         alt="多角的な視点を獲得するための思考と図の相互作用―多面体を利用した対話による相互理解の試み―"
       />
     </div>
@@ -23,8 +23,8 @@ import "../../styles/work.css";
         using polyhedrons
       </h2>
       <div class="tags">
-        <a href="/?tag=research"><span class="tag">research</span></a>
-        <a href="/?tag=diagram"><span class="tag">diagram</span></a>
+        <a href={`${import.meta.env.BASE_URL}?tag=research`}><span class="tag">research</span></a>
+        <a href={`${import.meta.env.BASE_URL}?tag=diagram`}><span class="tag">diagram</span></a>
       </div>
       <p class="date">2024.01</p>
     </div>
@@ -73,13 +73,13 @@ import "../../styles/work.css";
         </div>
       </div>
       <div class="work-imgs">
-        <img src="/imgs/20240114_shusei/1_nenpyou.JPG" alt="a" />
-        <img src="/imgs/20240114_shusei/2_nenpyou.png" alt="a" />
-        <img src="/imgs/20240114_shusei/3_heimen.JPG" alt="a" />
-        <img src="/imgs/20240114_shusei/4_heimen.JPG" alt="a" />
-        <img src="/imgs/20240114_shusei/5_rittai.JPG" alt="a" />
-        <img src="/imgs/20240114_shusei/6_rittai.JPG" alt="a" />
-        <img src="/imgs/20240114_shusei/7_hon.JPG" alt="a" />
+        <img src={`${import.meta.env.BASE_URL}imgs/20240114_shusei/1_nenpyou.JPG`} alt="a" />
+        <img src={`${import.meta.env.BASE_URL}imgs/20240114_shusei/2_nenpyou.png`} alt="a" />
+        <img src={`${import.meta.env.BASE_URL}imgs/20240114_shusei/3_heimen.JPG`} alt="a" />
+        <img src={`${import.meta.env.BASE_URL}imgs/20240114_shusei/4_heimen.JPG`} alt="a" />
+        <img src={`${import.meta.env.BASE_URL}imgs/20240114_shusei/5_rittai.JPG`} alt="a" />
+        <img src={`${import.meta.env.BASE_URL}imgs/20240114_shusei/6_rittai.JPG`} alt="a" />
+        <img src={`${import.meta.env.BASE_URL}imgs/20240114_shusei/7_hon.JPG`} alt="a" />
       </div>
     </section>
   </main>

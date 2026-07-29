@@ -7,14 +7,14 @@ import "../../styles/work.css";
 <Layout>
   <main>
     <div class="top-img">
-      <img src="/imgs/2024kyokaimou/1_zentai.png" alt="性別の境界網" />
+      <img src={`${import.meta.env.BASE_URL}imgs/2024kyokaimou/1_zentai.png`} alt="性別の境界網" />
     </div>
 
     <div class="title">
       <h1>性別の境界網</h1>
       <h2 class="en-title">The Boundary Web of Gender</h2>
       <div class="tags">
-        <a href="/?tag=diagram"><span class="tag">diagram</span></a>
+        <a href={`${import.meta.env.BASE_URL}?tag=diagram`}><span class="tag">diagram</span></a>
       </div>
       <p class="date">2024.01</p>
     </div>
@@ -30,8 +30,8 @@ import "../../styles/work.css";
         </p>
       </div>
       <div class="work-imgs">
-        <img src="/imgs/2024kyokaimou/2_kakudai.png" alt="a" />
-        <img src="/imgs/2024kyokaimou/3_kakudai.png" alt="a" />
+        <img src={`${import.meta.env.BASE_URL}imgs/2024kyokaimou/2_kakudai.png`} alt="a" />
+        <img src={`${import.meta.env.BASE_URL}imgs/2024kyokaimou/3_kakudai.png`} alt="a" />
       </div>
     </section>
   </main>

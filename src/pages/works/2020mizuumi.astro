@@ -7,14 +7,14 @@ import "../../styles/work.css";
 <Layout>
   <main>
     <div class="top-img">
-      <img src="/imgs/2020mizuumi/1_mizuumi.png" alt="湖のダイヤグラム" />
+      <img src={`${import.meta.env.BASE_URL}imgs/2020mizuumi/1_mizuumi.png`} alt="湖のダイヤグラム" />
     </div>
 
     <div class="title">
       <h1>湖のダイヤグラム</h1>
       <h2 class="en-title">Lake Diagram</h2>
       <div class="tags">
-        <a href="/?tag=diagram"><span class="tag">diagram</span></a>
+        <a href={`${import.meta.env.BASE_URL}?tag=diagram`}><span class="tag">diagram</span></a>
       </div>
       <p class="date">2020.12</p>
     </div>
@@ -32,9 +32,9 @@ import "../../styles/work.css";
         </p>
       </div>
       <div class="work-imgs">
-        <img src="/imgs/2020mizuumi/2_mizuumi.png" alt="a" />
-        <img src="/imgs/2020mizuumi/3_mizuumi.png" alt="a" />
-        <img src="/imgs/2020mizuumi/4_mizuumi.png" alt="a" />
+        <img src={`${import.meta.env.BASE_URL}imgs/2020mizuumi/2_mizuumi.png`} alt="a" />
+        <img src={`${import.meta.env.BASE_URL}imgs/2020mizuumi/3_mizuumi.png`} alt="a" />
+        <img src={`${import.meta.env.BASE_URL}imgs/2020mizuumi/4_mizuumi.png`} alt="a" />
       </div>
     </section>
   </main>

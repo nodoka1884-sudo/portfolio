@@ -3,8 +3,12 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
+		<link
+			rel="icon"
+			type="image/svg+xml"
+			href={`${import.meta.env.BASE_URL}favicon.svg`}
+		/>
+		<link rel="icon" href={`${import.meta.env.BASE_URL}favicon.ico`} />
 		<link rel="stylesheet" href="../../src/styles/reset.css" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -52,17 +56,21 @@
 <body>
 	<div id="img-container"></div>
 	<header>
-		<h1><a href="/">Nodoka Ibayashi</a></h1>
+		<h1><a href={import.meta.env.BASE_URL}>Nodoka Ibayashi</a></h1>
 		<nav>
 			<ul class="nav-wrapper">
 				<li class="nav-item">
-					<a href="/">works<span class="nav-ja">制作物</span></a>
+					<a href={import.meta.env.BASE_URL}
+						>works<span class="nav-ja">制作物</span></a
+					>
 				</li>
 				<li class="nav-item">
-					<a href="/text">text<span class="nav-ja">雑記</span></a>
+					<a href={`${import.meta.env.BASE_URL}text`}
+						>text<span class="nav-ja">雑記</span></a
+					>
 				</li>
 				<li class="nav-item">
-					<a href="/about"
+					<a href={`${import.meta.env.BASE_URL}about`}
 						>about<span class="nav-ja">略歴など</span></a
 					>
 				</li>
@@ -72,15 +80,15 @@
 	<slot />
 	<script>
 		const imageSources = [
-			"/tori/tori_noble.png",
-			"/tori/tori_noble2.png",
-			"/tori/tori_noble3.png",
-			"/tori/tori_noble4.png",
-			"/tori/tori_noble5.png",
-			"/tori/tori_noble6.png",
-			"/tori/tori_noble7.png",
-			"/tori/tori_noble8.png",
-			"/tori/tori_noble9.png",
+			"../../public/tori/tori_noble.png",
+			"../../public/tori/tori_noble2.png",
+			"../../public/tori/tori_noble3.png",
+			"../../public/tori/tori_noble4.png",
+			"../../public/tori/tori_noble5.png",
+			"../../public/tori/tori_noble6.png",
+			"../../public/tori/tori_noble7.png",
+			"../../public/tori/tori_noble8.png",
+			"../../public//tori/tori_noble9.png",
 		];
 
 		const container = document.getElementById("img-container");
