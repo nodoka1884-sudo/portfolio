@@ -1,0 +1,140 @@
+@charset "UTF-8";
+
+.sketch-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+@media screen and (max-width: 1280px) {
+    .sketch-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .sketch-grid {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+.sketch-thumb {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    padding: 0;
+    border: none;
+    cursor: pointer;
+    overflow: hidden;
+    background: none;
+}
+
+.sketch-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.2s ease;
+}
+
+/* .sketch-thumb:hover img {
+    transform: scale(1.05);
+} */
+
+.thumb-title {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.8rem;
+    color: white;
+    text-align: left;
+}
+
+.sketch-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sketch-modal[hidden] {
+    display: none;
+}
+
+.modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.modal-content {
+    position: relative;
+    z-index: 1;
+    width: min(95vw, 1600px);
+    background: rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-title,
+.modal-caption {
+    flex-shrink: 0;
+}
+
+.modal-title {
+    color: #fff;
+    font-size: 0.85rem;
+    padding: 1rem 1rem 0.5rem;
+    margin: 0;
+}
+
+.modal-caption {
+    color: #fff;
+    font-size: 0.85rem;
+    padding: 0.5rem 1rem;
+    line-height: 1.867;
+    font-feature-settings: "palt" 1;
+    letter-spacing: 0.075em;
+    margin: 0;
+}
+
+.modal-iframe-wrap {
+    aspect-ratio: 16 / 9;
+    flex: 1;
+    position: relative;
+    min-height: 0;
+}
+
+.modal-iframe-wrap iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
+
+.modal-close {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    z-index: 2;
+    width: 32px;
+    height: 32px;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: white;
+    background: rgba(0, 0, 0, 0.5);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+@media (max-width: 640px) {
+    .sketch-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

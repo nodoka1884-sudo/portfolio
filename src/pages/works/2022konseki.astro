@@ -1,0 +1,71 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import "../../styles/reset.css";
+import "../../styles/work.css";
+---
+
+<Layout>
+  <main>
+    <div class="top-img">
+      <img src="/imgs/2022konseki/2_program.png" alt="痕跡のダイヤグラム" />
+    </div>
+
+    <div class="title">
+      <h1>痕跡のダイヤグラム</h1>
+      <h2 class="en-title">Diagram of Remnants</h2>
+      <div class="tags">
+        <a href="/?tag=diagram"><span class="tag">diagram</span></a>
+        <a href="/?tag=programming"><span class="tag">programming</span></a>
+      </div>
+      <p class="date">2020.12</p>
+    </div>
+    <section class="explanation">
+      <div class="text">
+        <p class="main-text">
+          人々が残した痕跡を分析・分類・アーカイブし、それをもとに人の行動をシミュレーションしました。<br
+          />
+          「ムサビ生の痕跡」というテーマで、人による明らかな加工が見られるもの、周囲の環境から明らかに不自然であるものを「痕跡」とし、大学構内に放置されているものを調査、分析・分類しています。<br
+          />
+          作品構成<br />
+          ・痕跡のマッピングと統計<br />
+          ・ムサビにおける傘忘れ危険度<br />
+
+          痕跡のマッピングと統計<br />
+          見つけたものを一覧できるアーカイブかつ、痕跡が残される要因（忘れ物、制作活動の痕跡…etc.）、<br
+          />
+          残された「痕跡」の種類( 学校の備品、日用品…etc.）の2軸で統計を表示しています。<br
+          />
+          ムサビ構内のどこにあったのかから見ることができる「地図から見る」モード、痕跡の写真から見る「写真から見る」モード、どんな種類の痕跡がどれだけあったのかを示す「統計から見る」モードの3つがあります。<br
+          />
+          ムサビにおける傘忘れ危険度<br />
+          リサーチしたものの中から「忘れられた傘」に着目し、ムサビのどの場所にどれだけ傘が忘れられているのかを同心円の大きさに比例させマッピングし、それをその場所の「傘の忘れやすさ度」として変換しています。<br
+          />
+          また、実際にある日の行動経路にそれを当てはめシミュレーションしたものを表示しています。<br
+          />
+        </p>
+      </div>
+      <div class="work-imgs">
+        <img src="/imgs/2022konseki/1_zentai.png" alt="a" />
+        <iframe
+          src="/works/my-sketch/diagram_konseki_1230/index.html"
+          style="width: 100%; height: auto; border: none;"
+          title="konseki"
+          id="sketch-frame"
+        >
+        </iframe>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<script>
+  const frame = document.getElementById("sketch-frame");
+
+  frame.addEventListener("mouseenter", () => {
+    frame.focus();
+  });
+
+  frame.addEventListener("click", () => {
+    frame.focus();
+  });
+</script>

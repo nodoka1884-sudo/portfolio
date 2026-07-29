@@ -5,19 +5,270 @@
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
+		<link rel="stylesheet" href="../../src/styles/reset.css" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+			rel="stylesheet"
+		/>
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>Nodoka Ibayashi Website</title>
+		<script>
+			(function (d) {
+				var config = {
+						kitId: "msg3zzn",
+						scriptTimeout: 3000,
+						async: true,
+					},
+					h = d.documentElement,
+					t = setTimeout(function () {
+						h.className =
+							h.className.replace(/\bwf-loading\b/g, "") +
+							" wf-inactive";
+					}, config.scriptTimeout),
+					tk = d.createElement("script"),
+					f = false,
+					s = d.getElementsByTagName("script")[0],
+					a;
+				h.className += " wf-loading";
+				tk.src = "https://use.typekit.net/" + config.kitId + ".js";
+				tk.async = true;
+				tk.onload = tk.onreadystatechange = function () {
+					a = this.readyState;
+					if (f || (a && a != "complete" && a != "loaded")) return;
+					f = true;
+					clearTimeout(t);
+					try {
+						Typekit.load(config);
+					} catch (e) {}
+				};
+				s.parentNode.insertBefore(tk, s);
+			})(document);
+		</script>
 	</head>
-	<body>
-		<slot />
-	</body>
 </html>
 
+<body>
+	<div id="img-container"></div>
+	<header>
+		<h1><a href="/">Nodoka Ibayashi</a></h1>
+		<nav>
+			<ul class="nav-wrapper">
+				<li class="nav-item">
+					<a href="/">works<span class="nav-ja">制作物</span></a>
+				</li>
+				<li class="nav-item">
+					<a href="/text">text<span class="nav-ja">雑記</span></a>
+				</li>
+				<li class="nav-item">
+					<a href="/about"
+						>about<span class="nav-ja">略歴など</span></a
+					>
+				</li>
+			</ul>
+		</nav>
+	</header>
+	<slot />
+	<script>
+		const imageSources = [
+			"/tori/tori_noble.png",
+			"/tori/tori_noble2.png",
+			"/tori/tori_noble3.png",
+			"/tori/tori_noble4.png",
+			"/tori/tori_noble5.png",
+			"/tori/tori_noble6.png",
+			"/tori/tori_noble7.png",
+			"/tori/tori_noble8.png",
+			"/tori/tori_noble9.png",
+		];
+
+		const container = document.getElementById("img-container");
+		function spawnImage() {
+			const randomSrc =
+				imageSources[Math.floor(Math.random() * imageSources.length)];
+			const img = document.createElement("img");
+			img.src = randomSrc;
+			img.classList.add("random-img");
+			img.style.width = "65px";
+			img.style.height = "auto";
+			img.style.position = "absolute";
+
+			// 画面内のランダムな位置
+			const randomX = Math.random() * window.innerWidth;
+			const randomY = Math.random() * window.innerHeight;
+
+			img.style.left = `${randomX}px`;
+			img.style.top = `${randomY}px`;
+
+			container.appendChild(img);
+		}
+		// 3. 30秒後、3秒（3000ミリ秒）ごとに画像を増やす
+		let intervalId = null;
+		let timeoutId = null;
+
+		function startSpawning() {
+			timeoutId = setTimeout(function () {
+				intervalId = setInterval(spawnImage, 2500);
+			}, 25000);
+		}
+
+		function resetTimer() {
+			clearInterval(intervalId);
+			clearTimeout(timeoutId);
+			document
+				.querySelectorAll(".random-img")
+				.forEach((img) => img.remove());
+			startSpawning();
+		}
+
+		// 最初の起動
+		startSpawning();
+
+		// 操作を検知したらリセット
+		window.addEventListener("click", resetTimer);
+		window.addEventListener("mousemove", resetTimer);
+		window.addEventListener("keydown", resetTimer);
+		window.addEventListener("scroll", resetTimer);
+		window.addEventListener("touchstart", resetTimer);
+
+		// // 4. 画面クリックでリセットする処理
+		// window.addEventListener("click", function () {
+		// 	document
+		// 		.querySelectorAll(".random-img")
+		// 		.forEach((img) => img.remove());
+		// 	clearInterval(intervalId);
+		// 	startSpawning();
+		// });
+	</script>
+	<!-- ↑鳥、一旦邪魔だから消しておく -->
+	<footer><p class="footer">&copy;Nodoka Ibayashi</p></footer>
+</body>
+
 <style>
+	@font-face {
+		font-family: "Nodoka";
+		src: url("/fonts/Nodoka-Regular.woff2") format("woff2");
+		font-weight: normal;
+		font-style: normal;
+	}
+	#img-container {
+		position: fixed; /* コンテナ自体はfixedで画面全体をカバー */
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		inset: 0;
+		overflow: hidden;
+		pointer-events: none; /* クリックを下のコンテンツに通す */
+		z-index: 100;
+	}
 	html,
 	body {
 		margin: 0;
+		min-height: 100%;
 		width: 100%;
-		height: 100%;
+		font-family: "aktiv-grotesk", "dnp-shuei-gothic-gin-std", sans-serif;
+		font-weight: 500;
+		font-style: normal;
+		background-color: #b9b9b9;
+
+		/* cursor: pointer; */
+	}
+	.random-img {
+		position: absolute;
+		width: 65px;
+		height: auto;
+		transform: translate(-50%, -50%);
+		user-select: none;
+	}
+	header {
+		padding-top: 2rem;
+		padding-left: 2rem;
+		padding-right: 2rem;
+		margin-bottom: 15rem;
+	}
+	h1 {
+		font-family: "Nodoka", sans-serif;
+		font-size: 36px;
+		/* letter-spacing: 0.01em; */
+		font-weight: 500;
+		line-height: 1em;
+		margin-bottom: 20px;
+	}
+	@media screen and (max-width: 768px) {
+		h1 {
+			font-size: 28px;
+			/* letter-spacing: 0.01em; */
+			font-weight: 500;
+			line-height: 1em;
+			margin-bottom: 0.45em;
+		}
+	}
+
+	h1 a {
+		text-decoration: none;
+		color: #000;
+	}
+
+	.nav-wrapper {
+		display: flex;
+		gap: 1.5em;
+		list-style: none;
+	}
+	@media screen and (max-width: 768px) {
+		.nav-wrapper {
+			gap: 1em;
+		}
+	}
+
+	.nav-item a {
+		position: relative;
+		color: #000;
+		text-decoration: none;
+		font-size: 20px;
+		letter-spacing: 0.03em;
+		font-weight: 500;
+		line-height: 1em;
+		transition: opacity 0.4s ease;
+	}
+
+	@media screen and (max-width: 768px) {
+		.nav-item a {
+			font-size: 15px;
+		}
+	}
+	.nav-item a:hover {
+		color: #fff;
+		text-decoration: underline;
+		text-underline-offset: 0.25em;
+	}
+	.nav-ja {
+		font-size: 13px;
+		letter-spacing: 0.07em;
+		line-height: 1.692;
+		color: #fff;
+		position: absolute;
+		top: 125%;
+		left: 0;
+		opacity: 0;
+		transition: opacity 0.4s ease;
+	}
+	@media screen and (max-width: 768px) {
+		.nav-ja {
+			font-size: 9.5px;
+			transition: none;
+		}
+	}
+
+	.nav-item a:hover .nav-ja {
+		opacity: 1;
+	}
+	.footer {
+		margin: 0 auto;
+		padding-left: 2rem;
+		padding-right: 2rem;
+		padding-bottom: 2rem;
+		font-family: "Nodoka", sans-serif;
 	}
 </style>

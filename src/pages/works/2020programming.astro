@@ -1,0 +1,456 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import "../../styles/reset.css";
+import "../../styles/work.css";
+import "../../styles/programming.css";
+
+const sketches = [
+  {
+    title: "ドラ●もんのしっぽ",
+    caption: "消えるらしい",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_1028.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_1028.gif",
+    sketchSrc: "/sketches/sketch_1028/index.html",
+  },
+  {
+    title: "ゼミルーレット",
+    caption:
+      "学部4年の時、ゼミに迷いすぎてゼミ希望締切前日の深夜に作ったルーレット。ゼミは1回しか選べないけど、ルーレットは何回でも回せます。（2023年に教員リスト更新済み）",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_20221225.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_20221225.gif",
+    sketchSrc: "/sketches/sketch_20221225/index.html",
+  },
+  {
+    title: "HSB色装置",
+    caption:
+      "「HSB」ってなんぞや？と思ったときに、感覚的に分かる装置を作りたかった。正方形の中をカチカチ押すと、値が変わります。",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_0315.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_0315.gif",
+    sketchSrc: "/sketches/sketch_0315/index.html",
+  },
+  {
+    title: "天才博士bot",
+    caption:
+      "Twitterで一番好きなbot、天才博士bot。PCはSpaceキーを長押し、スマホはタッチ長押しすると文字が並びます",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_20230211.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_20230211.gif",
+    sketchSrc: "/sketches/sketch_20230211/index.html",
+  },
+  {
+    title: "珈琲牛乳",
+    caption:
+      "SNSで、入れる珈琲or牛乳or珈琲牛乳の明度によって見える文字が変わるコップを作っていた人を見た。プログラミングで作れそうじゃーんと思って作った。",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_1030.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_1030.gif",
+    sketchSrc: "/sketches/sketch_1030/index.html",
+  },
+  {
+    title: "見",
+    caption: "ハロウィンだし、怖いもの作ろ〜と思って作った。マウスを追います。",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_1031.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_1031.gif",
+    sketchSrc: "/sketches/sketch_1031/index.html",
+  },
+  {
+    title: "あけおめ2023",
+    caption: "にんじんを与えると、年始の挨拶をしてくれるうさちゃん。",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_20221231.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_20221231.gif",
+    sketchSrc: "/sketches/sketch_20221231/index.html",
+  },
+  {
+    title: "スイッチ",
+    caption: "p5.jsでスイッチを作る練習で作ったもの。ONにしてみてください。",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_1015.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_1015.gif",
+    sketchSrc: "/sketches/sketch_1015/index.html",
+  },
+  {
+    title: "ウイルスくん",
+    caption: "押すと活性化して、ドラッグで動かせます。",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_1016.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_1016.gif",
+    sketchSrc: "/sketches/sketch_1016/index.html",
+  },
+
+  {
+    title: "苔",
+    caption:
+      "後輩の苔のダイアグラムを見た時に苔みたいな質感をプログラミングで作りたいなーと思って、作ったやつ。",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_20230616.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_20230616.gif",
+    sketchSrc: "/sketches/sketch_20230616/index.html",
+  },
+  {
+    title: "あけおめ2021",
+    caption:
+      "p5.jsを教えてくださっていた某田先生に対し、年始にあけおめプログラミングを送っていた。もちのキラキラがポイント。",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_2021_0101.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_2021_0101.gif",
+    sketchSrc: "/sketches/sketch_2021_0101/index.html",
+  },
+  {
+    title: "ライフゲームもどき",
+    caption:
+      "ライフゲームは、隣り合う色によってそのマスの色が変わるゲーム。コロナが蔓延した時、感染拡大シミュレーションで使われていたりしたもの。そんなに拡大しない回もある。",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_20220703.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_20220703.gif",
+    sketchSrc: "/sketches/sketch_20220703/index.html",
+  },
+  {
+    title: "リサージュ図形",
+    caption:
+      "互いに直交する2つの単振動（X軸とY軸の動き）を合成して得られる軌跡、らしいです。クリックすると比率が変わります。",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_0322.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_0322.gif",
+    sketchSrc: "/sketches/sketch_0322/index.html",
+  },
+  {
+    title: "ドットパレット",
+    caption: "マウスが円の上に乗っているとき、円が大きくなります。",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_1014.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_1014.gif",
+    sketchSrc: "/sketches/sketch_1014/index.html",
+  },
+  {
+    title: "西ドイツ",
+    caption:
+      "庭園美術館で西ドイツのポスター展を見た日、あれかっこよかったなあと思って作ったもの。",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_0306.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_0306.gif",
+    sketchSrc: "/sketches/sketch_0305/index.html",
+  },
+  {
+    title: "CIRCLE",
+    caption:
+      "クリックすると配置が変わります。単純な文字と図形のコンポジションを探りたいよねみたいな気持ちで作った気がする。",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_1102.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_1102.gif",
+    sketchSrc: "/sketches/sketch_1102/index.html",
+  },
+  {
+    title: "ほしをみる",
+    caption: "星がみられます。",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_1103.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_1103.gif",
+    sketchSrc: "/sketches/sketch_1103/index.html",
+  },
+  {
+    title: "思い出しsin cos",
+    caption:
+      "美大に入ったのにプログラミングで三角関数使わなきゃいけない場面があり、三角関数の授業全部寝てた自分を恨んでいる。三角関数ってなんだっけって調べながら作った記憶。クリックすると変化します。",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_20230126.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_20230126.gif",
+    sketchSrc: "/sketches/sketch_20230126/index.html",
+  },
+  {
+    title: "雪の結晶",
+    caption:
+      "プログラミングで作れる数学的なもの、を調べていた時に、フラクタルとかこういった結晶とかにたどり着いていた気がする。",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_0203_2.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_0203_2.gif",
+
+    sketchSrc: "/sketches/sketch_0203_2/index.html",
+  },
+  {
+    title: "フラクタル2",
+    caption: "くるくる動くフラクタル図形。",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_0203.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_0203.gif",
+
+    sketchSrc: "/sketches/sketch_0203/index.html",
+  },
+  {
+    title: "小平市の飛散花粉数",
+    caption: "統計っぽい画像がふわっと出るやつを作りたくて、作った気がします。",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_0317.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_0317.gif",
+    sketchSrc: "/sketches/sketch_0317/index.html",
+  },
+
+  {
+    title: "マップと関係性",
+    caption:
+      "マッピングされたものが一旦あった上で、クリックして関係性をのぞいてみる、というインタラクション、ダイヤグラムに使えそうだよね、と思って作った。能動的に見に行く／探りに行く、ということをより体感的にできるのが、デジタル上のダイヤグラムの利点なのかもしれない。",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_0319.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_0319.gif",
+    sketchSrc: "/sketches/sketch_0319/index.html",
+  },
+  {
+    title: "お花系ぐるぐる",
+    caption: "ぐるぐるするとお花ができるよ",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_0320.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_0320.gif",
+    sketchSrc: "/sketches/sketch_0320/index.html",
+  },
+  {
+    title: "赤いぐるぐる",
+    caption: "赤い線がぐるぐるしています",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_0316_t.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_0316_t.gif",
+    sketchSrc: "/sketches/sketch_0316_t/index.html",
+  },
+  {
+    title: "黄色いぐるぐる",
+    caption: "黄色い線がぐるぐるしています",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_0316.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_0316.gif",
+    sketchSrc: "/sketches/sketch_0316/index.html",
+  },
+  {
+    title: "ライスペが終わりません",
+    caption:
+      "ライスペ（3年次選択必修授業）が終わらなくて泣きそうな時に作ってました。",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_0827.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_0827.gif",
+    sketchSrc: "/sketches/sketch_0827/index.html",
+  },
+  {
+    title: "ランダムな描画",
+    caption: "ランダムな変数で構成された図版。クリックするとリロードします。",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_0125.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_0125.gif",
+    sketchSrc: "/sketches/sketch_0125/index.html",
+  },
+  {
+    title: "ランダムな描画2",
+    caption: "ランダムな変数で構成された図版。クリックするとリロードします。",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_0127.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_0127.gif",
+
+    sketchSrc: "/sketches/sketch_0127/index.html",
+  },
+  {
+    title: "フラクタル",
+    caption:
+      "左右になぞってください。有名なフラクタル図形。最初に作った時うまくいかなくて、挫折したjoy divisionみたいなカクカクした線の塊になった気がする。",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_0202.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_0202.gif",
+
+    sketchSrc: "/sketches/sketch_0202/index.html",
+  },
+  {
+    title: "重ね合わせ",
+    caption: "9重の線の円を重ね合わせると、見え方がたのしーい。",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_0503.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_0503.gif",
+    sketchSrc: "/sketches/sketch_0503/index.html",
+  },
+  {
+    title: "時計いろいろ",
+    caption: "いろいろな時間表示を考えていた",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_0611.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_0611.gif",
+    sketchSrc: "/sketches/sketch_0611/index.html",
+  },
+  {
+    title: "ウニョウニョジョイディビジョン",
+    caption: "joy divisionのアレ",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_0613.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_0613.gif",
+    sketchSrc: "/sketches/sketch_0613/index.html",
+  },
+
+  {
+    title: "ぐるぐるウニョウニョくん",
+    caption: "ぐるぐるウニョウニョします",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_1026.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_1026.gif",
+    sketchSrc: "/sketches/sketch_1026/index.html",
+  },
+  {
+    title: "ラメシャワー",
+    caption: "キラキラのラメのシャワーです",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_1027.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_1027.gif",
+    sketchSrc: "/sketches/sketch_1027/index.html",
+  },
+
+  {
+    title: "キラキラピカピカ",
+    caption: "ボールが近づくとぺかぺかします",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_1029.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_1029.gif",
+    sketchSrc: "/sketches/sketch_1029/index.html",
+  },
+
+  {
+    title: "ランダムと整列",
+    caption:
+      "長押ししてください。ランダムに配置したものを整列させるアクション。インタラクティブにソートする、とかは、統計を作るのに使えそう。",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_1101.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_1101.gif",
+    sketchSrc: "/sketches/sketch_1101/index.html",
+  },
+
+  {
+    title: "色のグラデーション",
+    caption:
+      "グラデーション。noise()を使いたくて作ったような記憶が、、。クリックするたびに変わります。",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_1105.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_1105.gif",
+    sketchSrc: "/sketches/sketch_1105/index.html",
+  },
+  {
+    title: "ゲーミングホニャホニャ",
+    caption: "ゲーミングホニャホニャです。",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_1106_2.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_1106_2.gif",
+    sketchSrc: "/sketches/sketch_1106_2/index.html",
+  },
+  {
+    title: "Loadingのモーション",
+    caption:
+      "Loadingのモーションを作る練習をしていました。特に何も読み込んでいません。",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_1106.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_1106.gif",
+    sketchSrc: "/sketches/sketch_1106/index.html",
+  },
+  {
+    title: "ランダムな描画3",
+    caption: "ランダムな描画、その3です。眺めて綺麗だなーと思うだけ。",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_1110.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_1110.gif",
+    sketchSrc: "/sketches/sketch_1110/index.html",
+  },
+
+  {
+    title: "flow fields",
+    caption:
+      "じっと見てると出てきます。こういう生成された模様をflow fieldsっていうらしい　モニョ…",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_20230121.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_20230121.gif",
+    sketchSrc: "/sketches/sketch_20230121/index.html",
+  },
+
+  {
+    title: "10 PRINT CHR$(205.5+RND(1)); : GOTO 10",
+    caption: "プログラミング古典（プ古典）らしい",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_20230209.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_20230209.gif",
+    sketchSrc: "/sketches/sketch_20230209/index.html",
+  },
+
+  {
+    title: "ランダムウォーク",
+    caption: "ジェネラティブお絵描きする人たちに混ざってお絵描きしたやつ。",
+    thumbnailSrc: "/imgs/2020programming/each/mono/sketch_20230218.gif",
+    thumbnailHover: "/imgs/2020programming/each/sketch_20230218.gif",
+    sketchSrc: "/sketches/sketch_20230218/index.html",
+  },
+  // 配列
+];
+---
+
+<Layout>
+  <main>
+    <section class="title">
+      <h1>p5.jsおえかき</h1>
+      <h2 class="en-title">p5.js oekaki</h2>
+      <div class="tags">
+        <a href="/?tag=programming"><span class="tag">programming</span></a>
+      </div>
+      <div class="date">
+        <p>2020.12〜</p>
+      </div>
+    </section>
+    <div class="explanation">
+      <div class="text">
+        <p class="main-text">
+          javascriptのライブラリ「p5.js」でおえかきしたファイルの詰め込み場。<br
+          />
+          よければ遊んでみてください。（おそらくスマホでも動くはず！ですが一応PC推奨です。）
+        </p>
+      </div>
+    </div>
+    <div class="sketch-grid">
+      {
+        sketches.map((sketch) => (
+          <button
+            class="sketch-thumb"
+            data-title={sketch.title}
+            data-caption={sketch.caption}
+            data-sketch-src={sketch.sketchSrc}
+            aria-label={`${sketch.title}を開く`}
+          >
+            <img
+              src={sketch.thumbnailSrc}
+              data-hover-src={sketch.thumbnailHover}
+              alt={sketch.title}
+              loading="lazy"
+            />
+            {/* <span class="thumb-title">{sketch.title}</span> */}
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="sketch-modal" id="sketch-modal" hidden>
+      <div class="modal-backdrop" id="modal-backdrop"></div>
+      <div class="modal-content">
+        <button class="modal-close" id="modal-close" aria-label="閉じる"
+          >×</button
+        >
+        <div class="modal-iframe-wrap" id="modal-iframe-wrap"></div>
+        <p class="modal-title" id="modal-title"></p>
+        <p class="modal-caption" id="modal-caption"></p>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<script>
+  const modal = document.getElementById("sketch-modal");
+  const backdrop = document.getElementById("modal-backdrop");
+  const closeBtn = document.getElementById("modal-close");
+  const titleEl = document.getElementById("modal-title");
+  const captionEl = document.getElementById("modal-caption");
+  const iframeWrap = document.getElementById("modal-iframe-wrap");
+
+  function openModal(title, src, caption) {
+    titleEl.textContent = title;
+    captionEl.textContent = caption;
+    const iframe = document.createElement("iframe");
+    iframe.src = src;
+    iframe.loading = "lazy";
+    iframeWrap.innerHTML = "";
+    iframeWrap.appendChild(iframe); //子要素の追加
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+    iframeWrap.innerHTML = "";
+    document.body.style.overflow = "";
+  }
+
+  document.querySelectorAll(".sketch-thumb").forEach((el) => {
+    el.addEventListener("click", () => {
+      const title = el.dataset.title || ""; //|| ←もし何も入ってなかったら
+      const src = el.dataset.sketchSrc || "";
+      const caption = el.dataset.caption || "";
+      if (src) {
+        openModal(title, src, caption);
+      }
+    });
+  });
+
+  document.querySelectorAll(".sketch-grid img").forEach((el) => {
+    const originalSrc = el.src;
+    el.addEventListener("mouseover", () => {
+      el.src = el.dataset.hoverSrc; //el.datasetの中ではdata-hover-srcはhoverSrcにかわってるらしい
+    });
+    el.addEventListener("mouseout", () => {
+      el.src = originalSrc;
+    });
+  });
+
+  backdrop.addEventListener("click", closeModal);
+  closeBtn.addEventListener("click", closeModal);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.hidden) {
+      closeModal();
+    }
+  });
+</script>

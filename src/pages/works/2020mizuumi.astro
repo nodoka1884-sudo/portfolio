@@ -1,0 +1,41 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import "../../styles/reset.css";
+import "../../styles/work.css";
+---
+
+<Layout>
+  <main>
+    <div class="top-img">
+      <img src="/imgs/2020mizuumi/1_mizuumi.png" alt="湖のダイヤグラム" />
+    </div>
+
+    <div class="title">
+      <h1>湖のダイヤグラム</h1>
+      <h2 class="en-title">Lake Diagram</h2>
+      <div class="tags">
+        <a href="/?tag=diagram"><span class="tag">diagram</span></a>
+      </div>
+      <p class="date">2020.12</p>
+    </div>
+    <section class="explanation">
+      <div class="text">
+        <p class="main-text">
+          湖沼における水面標高と水深<br />
+          標高の高いところにある湖は、湖底でさえ遥かに高いところにある。 日本で面積の大きさが上位である湖たちを水面標高順に並べ、それぞれの水深を表示した。東京タワーを基準に比較している。<br
+          />
+          湖沼における水質環境と生物<br />
+          栄養の濃度と透明度、魚類・底生生物の種数の比例関係を表示した。 湖の出来かた、水質環境が大きく種数に影響している。
+          ドットで示された栄養の濃度は田沢湖では少なく、浜名湖では十分にあり、霞ヶ浦では過多になっている。
+          また、湖の透明度はドットの奥に描かれている魚のシルエットの明瞭さで 表現している。
+          淡水生を水色、海水生をピンク色、汽水生をそのグラデーションで表現し、また、水生生物の種類はシルエットで表現しアイコンとして扱っている。赤い輪郭線の引かれたものは外来種である。
+        </p>
+      </div>
+      <div class="work-imgs">
+        <img src="/imgs/2020mizuumi/2_mizuumi.png" alt="a" />
+        <img src="/imgs/2020mizuumi/3_mizuumi.png" alt="a" />
+        <img src="/imgs/2020mizuumi/4_mizuumi.png" alt="a" />
+      </div>
+    </section>
+  </main>
+</Layout>

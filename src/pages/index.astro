@@ -1,11 +1,269 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Layout from "../layouts/Layout.astro";
+import "../styles/reset.css";
+import "../styles/works.css";
 ---
 
 <Layout>
-	<Welcome />
+  <main>
+    <section class="works">
+      <!-- フィルターボタン -->
+      <div class="filter-bar">
+        <button class="filter-btn active" data-tag="all">All</button>
+        <button class="filter-btn" data-tag="research">research</button>
+        <button class="filter-btn" data-tag="diagram">diagram</button>
+        <button class="filter-btn" data-tag="graphic design"
+          >graphic design</button
+        >
+        <button class="filter-btn" data-tag="editorial design"
+          >editorial design</button
+        >
+        <button class="filter-btn" data-tag="programming">programming</button>
+        <button class="filter-btn" data-tag="illustration">illustration</button>
+      </div>
+
+      <div class="works-grid">
+        <a
+          href="/works/2024shusei"
+          class="works-card"
+          data-tags="research,diagram"
+        >
+          <div class="works-item">
+            <div class="img" id="shusei"></div>
+            <h3>修士研究</h3>
+          </div>
+        </a>
+        <a
+          href="/works/2022sotsusei"
+          class="works-card"
+          data-tags="research,diagram,programming"
+        >
+          <div class="works-item">
+            <div class="img" id="sotsusei"></div>
+            <h3>卒業制作</h3>
+          </div>
+        </a>
+
+        <a
+          href="/works/2026TokyoMono"
+          class="works-card"
+          data-tags="research,editorial design,diagram"
+        >
+          <div class="works-item">
+            <div class="img" id="tokyomono"></div>
+            <h3><span class="latin">Tokyo Mono</span></h3>
+          </div>
+        </a>
+
+        <a
+          href="/works/2025TokyoKitsuenjoBinding"
+          class="works-card"
+          data-tags="research,editorial design,diagram"
+        >
+          <div class="works-item">
+            <div class="img" id="tkb"></div>
+            <h3>
+              <span class="latin">Tokyo Kitsuenjo Binding [Pre-Survey]</span>
+            </h3>
+          </div>
+        </a>
+
+        <a
+          href="/works/2022TokyoScope2"
+          class="works-card"
+          data-tags="research,editorial design,diagram"
+        >
+          <div class="works-item">
+            <div class="img" id="ts2022"></div>
+            <h3><span class="latin">Tokyo Scope 2022</span> 脱皮する都市</h3>
+          </div>
+        </a>
+
+        <a
+          href="/works/2021TokyoScope"
+          class="works-card"
+          data-tags="research,editorial design,diagram"
+        >
+          <div class="works-item">
+            <div class="img" id="ts2021"></div>
+            <h3>
+              <span class="latin">Tokyo Scope 2021</span> メディアで読み解く都市
+            </h3>
+          </div>
+        </a>
+        <a href="/works/2021biennare" class="works-card" data-tags="diagram">
+          <div class="works-item">
+            <div class="img" id="biennare"></div>
+            <h3>天に測られ、量が地となる</h3>
+          </div>
+        </a>
+
+        <a href="/works/2020atlas" class="works-card" data-tags="diagram">
+          <div class="works-item">
+            <div class="img" id="atlas2020"></div>
+            <h3>音楽を聴くということ</h3>
+          </div>
+        </a>
+
+        <a href="/works/2024kyokaimou" class="works-card" data-tags="diagram">
+          <div class="works-item">
+            <div class="img" id="kyokaimou"></div>
+            <h3>性別の境界網</h3>
+          </div>
+        </a>
+
+        <a href="/works/2020mizuumi" class="works-card" data-tags="diagram">
+          <div class="works-item">
+            <div class="img" id="mizuumi"></div>
+            <h3>湖のダイヤグラム</h3>
+          </div>
+        </a>
+
+        <a
+          href="/works/2022konseki"
+          class="works-card"
+          data-tags="diagram,programming"
+        >
+          <div class="works-item">
+            <div class="img" id="konseki"></div>
+            <h3>痕跡のダイヤグラム</h3>
+          </div>
+        </a>
+
+        <a
+          href="/works/2020programming"
+          class="works-card"
+          data-tags="programming"
+        >
+          <div class="works-item">
+            <div class="img" id="p5js"></div>
+            <h3><span class="latin">p5.js</span>おえかき置き場</h3>
+          </div>
+        </a>
+
+        <a
+          href="/works/2020tracks"
+          class="works-card"
+          data-tags="graphic design,illustration"
+        >
+          <div class="works-item">
+            <div class="img" id="tracks"></div>
+            <h3>
+              <span class="latin">Track’s</span>『<span class="latin"
+                >Inside Outside</span
+              >』
+            </h3>
+          </div>
+        </a>
+
+        <a
+          href="/works/2020ongaku"
+          class="works-card"
+          data-tags="graphic design,illustration"
+        >
+          <div class="works-item">
+            <div class="img" id="jackets"></div>
+            <h3>勝手にジャケット</h3>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
 </Layout>
+
+<script>
+  const FADE = 300;
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".filter-btn");
+  const cards = document.querySelectorAll<HTMLElement>(".works-card");
+
+  async function filter(selected: string) {
+    const toHide: HTMLElement[] = [];
+    const toShow: HTMLElement[] = [];
+    const staying: HTMLElement[] = [];
+
+    cards.forEach((card) => {
+      const tags = (card.dataset.tags ?? "").split(",");
+      const shouldShow = selected === "all" || tags.includes(selected);
+      const isHidden = card.classList.contains("is-hidden");
+
+      if (!shouldShow && !isHidden) toHide.push(card);
+      else if (shouldShow && isHidden) toShow.push(card);
+      else if (shouldShow && !isHidden) staying.push(card);
+    });
+
+    // toHideを即座に消す
+    toHide.forEach((card) => {
+      card.style.transition = "none";
+      card.style.opacity = "0";
+      card.classList.add("is-hidden");
+    });
+
+    toShow.forEach((card) => {
+      card.style.opacity = "0";
+      card.style.transition = "none";
+      card.classList.remove("is-hidden");
+    });
+
+    // ① FIRST
+    const firstPos = new Map<HTMLElement, DOMRect>();
+    staying.forEach((card) => {
+      firstPos.set(card, card.getBoundingClientRect());
+      card.style.willChange = "transform";
+    });
+
+    // ② LAST
+    const lastPos = new Map<HTMLElement, DOMRect>();
+    staying.forEach((card) => {
+      lastPos.set(card, card.getBoundingClientRect());
+    });
+
+    // ③ INVERT → ④ PLAY
+    requestAnimationFrame(() => {
+      staying.forEach((card) => {
+        const first = firstPos.get(card)!;
+        const last = lastPos.get(card)!;
+        const dx = first.left - last.left;
+        const dy = first.top - last.top;
+        card.style.transition = "none";
+        card.style.transform = `translate(${dx}px, ${dy}px)`;
+      });
+
+      requestAnimationFrame(() => {
+        staying.forEach((card) => {
+          card.style.transition = `transform ${FADE}ms ease`;
+          card.style.transform = "";
+          card.addEventListener(
+            "transitionend",
+            () => {
+              card.style.willChange = "";
+            },
+            { once: true },
+          );
+        });
+        toShow.forEach((card) => {
+          card.style.transition = `opacity ${FADE}ms ease`;
+          card.style.opacity = "1";
+        });
+      });
+    });
+  }
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      buttons.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      filter(btn.dataset.tag ?? "all");
+    });
+  });
+
+  const params = new URLSearchParams(window.location.search);
+  const initialTag = params.get("tag");
+  if (initialTag) {
+    const targetBtn = document.querySelector<HTMLButtonElement>(
+      `.filter-btn[data-tag="${initialTag}"]`,
+    );
+    if (targetBtn) {
+      targetBtn.click();
+    }
+  }
+</script>

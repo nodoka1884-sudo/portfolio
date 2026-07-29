@@ -1,0 +1,229 @@
+@charset "UTF-8";
+
+
+/* webfontの読み込みラグ防止 */
+html {
+    visibility: hidden;
+}
+
+html.wf-active {
+    visibility: visible;
+}
+
+/* TOPページ */
+
+main {
+    margin: 0 auto;
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+/* ソート */
+
+main .blog .filter-bar {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 4.75rem;
+}
+
+main .blog .filter-btn {
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: #646464;
+    background: none;
+    border: 0px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+main .blog .filter-btn:hover,
+main .blog .filter-btn.active {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+.blog-contains .blog-article.is-hidden {
+    display: none;
+}
+
+.blog-contains .blog-article {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2em;
+    margin-bottom: 8em;
+}
+
+.blog-contains .blog-article .blog-date {
+    grid-column-start: 1;
+    grid-column-end: 1;
+}
+
+.blog-contains .blog-article .title-tag-wrapper {
+    grid-column-start: 2;
+    grid-column-end: 4;
+}
+
+.blog-contains .blog-article .text-btn-wrapper {
+    grid-column-start: 5;
+    grid-column-end: 12;
+
+    --line-h: 2em;
+    line-height: var(--line-h);
+    /* --card-bg: #b9b9b9; */
+}
+
+
+@media screen and (max-width: 1280px) {
+    .blog-contains .blog-article .blog-date {
+        grid-column-start: 1;
+        grid-column-end: 1;
+    }
+
+    .blog-contains .blog-article .title-tag-wrapper {
+        grid-column-start: 1;
+        grid-column-end: 4;
+    }
+
+    .blog-contains .blog-article .text-btn-wrapper {
+        grid-column-start: 5;
+        grid-column-end: 12;
+
+        --line-h: 2em;
+        line-height: var(--line-h);
+        /* --card-bg: #b9b9b9; */
+    }
+
+}
+
+@media screen and (max-width: 768px) {
+    .blog-contains .blog-article {
+        display: flex;
+        flex-direction: column;
+        /* grid-template-columns: repeat(12, 1fr); */
+        gap: 2em;
+        margin-bottom: 8em;
+    }
+}
+
+
+
+/* 展開してない時 */
+.blog-contains .blog-article:not(.is-expanded) .main-text {
+    max-height: calc(var(--line-h) * 3.5);
+    overflow: hidden;
+}
+
+/* グラデーション、いるか？ */
+/* .blog-contains .blog-article:not(.is-expanded) .main-text::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(var(--line-h) * 2);
+    background: linear-gradient(to bottom, transparent 0%, var(--card-bg) 100%);
+    pointer-events: none;
+} */
+
+/* 展開状態：制限を解除 */
+.blog-contains .blog-article.is-expanded .main-text {
+    max-height: none;
+}
+
+/* .blog-contains .blog-article.is-expanded .main-text::after {
+    display: none;
+} */
+
+/* Read Moreボタン */
+.blog-contains .blog-article .read-more-btn {
+    display: block;
+    margin-top: 8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font: inherit;
+    padding: 0;
+    color: #646464;
+    opacity: 1;
+    font-size: 0.75rem;
+}
+
+.blog-contains .blog-article .read-more-btn:hover {
+    color: #000;
+}
+
+/* コンテンツが短くて折りたたむ必要がない場合は非表示にする（JSでis-clampable制御） */
+.blog-contains .blog-article .read-more-btn.is-hidden {
+    display: none;
+}
+
+
+
+
+
+.wrapper .blog-contains .blog-article .title-tag-wrapper .blog-title {
+    font-size: 18px;
+    letter-spacing: 0.075em;
+    line-height: 1.444;
+    font-weight: 500;
+    margin-top: -0.222em;
+    padding-bottom: 0.277em;
+    font-feature-settings: "palt" 1;
+}
+
+.wrapper .blog-contains .blog-article .main-text,
+.wrapper .blog-contains .blog-article .main-text .m-t-paragraph {
+    font-size: 15px;
+    text-align: justify;
+    word-break: normal;
+    font-feature-settings: "chws" 1;
+    letter-spacing: 0.03em;
+    line-height: 1.867;
+    font-weight: 400;
+    margin-top: -0.4335em;
+    display: block;
+    position: relative;
+}
+
+.wrapper .blog-contains .blog-article .main-text .m-t-paragraph {
+    margin-top: 0;
+    margin-bottom: 1.867em;
+}
+
+.wrapper .blog-contains .blog-article .sub-text {
+    font-size: 13px;
+    color: #646464;
+    letter-spacing: 0.07em;
+    line-height: 1.692;
+}
+
+.wrapper .blog-contains .blog-article .blog-date {
+    font-size: 13px;
+    color: #646464;
+    letter-spacing: 0.07em;
+    line-height: 1.692;
+    margin-top: -0.346em;
+
+}
+
+.wrapper .blog-contains .blog-article .link-text {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+
+.blog-title {
+    font-size: 1.35rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    line-height: 1.75;
+}
+
+.blog-date {
+    font-size: 0.75rem;
+    color: gray;
+    letter-spacing: 0.1em;
+}

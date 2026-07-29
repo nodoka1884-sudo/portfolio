@@ -1,0 +1,151 @@
+@charset "UTF-8";
+
+
+/* webfontの読み込みラグ防止 */
+html {
+    visibility: hidden;
+}
+
+html.wf-active {
+    visibility: visible;
+}
+
+/* TOPページ */
+
+main {
+    margin: 0 auto;
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+.wrapper {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2em;
+    margin: 0 auto;
+}
+
+
+
+@media screen and (max-width: 768px) {
+    .wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 2em;
+        margin: 0 auto;
+    }
+}
+
+/* 左側 */
+
+.wrapper .left_column {
+    grid-column-start: 1;
+    grid-column-end: 4;
+
+}
+
+@media screen and (max-width: 1280px) {
+    .wrapper .left_column {
+        grid-column-start: 1;
+        grid-column-end: 5;
+    }
+}
+
+.wrapper .left_column .name,
+.wrapper .left_column .position,
+.wrapper .left_column .sns,
+.wrapper .left_column .mail,
+.wrapper .left_column .belong {
+    display: flex;
+    flex-direction: column;
+    gap: 0.13em;
+    margin-bottom: 40px;
+    font-feature-settings: "palt" 1;
+    letter-spacing: 0.04em;
+}
+
+
+.wrapper .main-text {
+    font-size: 15px;
+    line-height: 1.867;
+    font-weight: 400;
+}
+
+.wrapper .sub-text {
+    font-size: 13px;
+    color: #646464;
+    letter-spacing: 0.07em;
+    line-height: 1.692;
+
+}
+
+.wrapper .link-text {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+.wrapper .left_column .sns {
+    display: flex;
+    flex-direction: row;
+    gap: 1.867em;
+}
+
+.wrapper .left_column .sns a {
+    color: black;
+    text-decoration: none;
+}
+
+.wrapper .left_column .mail {
+    display: block;
+}
+
+.wrapper .left_column .sns a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.wrapper .left_column .belong a {
+    color: black;
+    text-decoration: none;
+}
+
+.wrapper .left_column .belong a:hover {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+
+}
+
+
+/* 右側 */
+
+.wrapper .right_column {
+    grid-column-start: 5;
+    grid-column-end: 11;
+}
+
+@media screen and (max-width: 1280px) {
+    .wrapper .right_column {
+        grid-column-start: 5;
+        grid-column-end: 12;
+    }
+}
+
+.right_column p {
+    margin: 0rem auto 2em auto;
+
+}
+
+.right_column .main-text,
+.right_column .sub-text {
+    text-align: justify;
+    word-break: normal;
+    font-feature-settings: "palt" 1;
+    letter-spacing: 0.085em;
+
+}
+
+.right_column .sub-text {
+    hyphens: auto;
+
+}

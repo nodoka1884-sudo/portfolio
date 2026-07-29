@@ -1,0 +1,157 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import "../../styles/reset.css";
+import "../../styles/work.css";
+import "../../styles/programming_sotsusei.css";
+---
+
+<Layout>
+  <main>
+    <div class="top-img">
+      <img
+        src="/imgs/2022sotsusei/0_samune.jpg"
+        alt="分類の分類 ̶図が伝える世界への眼差し—"
+      />
+    </div>
+    <div class="title">
+      <h1>
+        分類の分類<br />―図が伝える世界への眼差し―
+      </h1>
+      <h2 class="en-title">
+        Classifications of Classifications: <br />A Perspective on the World
+        Conveyed Through Diagrams
+      </h2>
+      <div class="tags">
+        <a href="/?tag=research"><span class="tag">research</span></a>
+        <a href="/?tag=diagram"><span class="tag">diagram</span></a>
+        <a href="/?tag=programming"><span class="tag">programming</span></a>
+      </div>
+      <p class="date">2022.01</p>
+    </div>
+    <section class="explanation">
+      <div class="text">
+        <p class="main-text">
+          分類は私たちの思考における普遍的な過程であり、個々が世界を捉える視線の表れである。<br
+          />
+          かつて、人はどのように周囲の物事を分類し、社会を捉え、どんな視覚表現で伝えてきたのか。そして、現在の私たちはどう社会を捉え記述していくべきなのだろうか。分類という人の思考や論理とそれを視覚的に表現する図の関係において、過去の事例を探究し年表と本に編集した。<br
+          />
+          一方で、図には、年表や本で見られたような概念を伝達するという効果だけでなく、描きながら思考することで自らの考えを整理し、さらなる発展を助けるような側面もある。<br
+          />
+          分類対象が複雑化し様々なメディアがある現在、思考と図の関係は動的で柔軟な、また、図のリテラシーにかかわらず多くの人が扱えるものであるべきだと考える。<br
+          />
+          これを踏まえ、言語を用いて図を生成するツールを提示した。<br />
+          これらの作品群によって論理から図へ、図から論理へ、という人の思考と視覚表現の密接な関係、知の往還を双方から示している。
+        </p>
+
+        <div class="credit">
+          <p>
+            指導教員：
+            <a
+              href="https://www.musabi.ac.jp/course/undergraduate/vcd/faculty/nakano_takeo/"
+              target="_blank">中野豪雄</a
+            ><br />
+            プログラミング協力：
+            <a
+              href="https://www.musabi.ac.jp/course/undergraduate/vcd/faculty/ohta_akio/"
+              target="_blank">大田暁雄</a
+            >
+          </p>
+          <p>
+            <a
+              href="https://selected.musabi.ac.jp/y2021/vcd/s02"
+              target="_blank"
+            >
+              武蔵野美術大学 卒業制作優秀作品集
+            </a>
+          </p>
+        </div>
+      </div>
+      <div class="work-imgs">
+        <img src="/imgs/2022sotsusei/2_nenpyo.png" alt="a" />
+        <img src="/imgs/2022sotsusei/3_nenpyo.JPG" alt="a" />
+        <img src="/imgs/2022sotsusei/4_hon.JPG" alt="a" />
+        <img src="/imgs/2022sotsusei/5_program.JPG" alt="a" />
+        <img src="/imgs/2022sotsusei/6_honmon.JPG" alt="a" />
+        <img src="/imgs/2022sotsusei/7_honmon.JPG" alt="a" />
+        <img src="/imgs/2022sotsusei/8_honmon.JPG" alt="a" />
+        <button
+          class="sketch-open-btn"
+          id="open-sketch-btn"
+          data-sketch-src="/works/my-sketch/ibayashi_sotsusei_slide/index.html"
+          ><img
+            src="/public/works/my-sketch/ibayashi_sotsusei_0326/imgs/sotsusei_programming.png"
+            data-hover-src="/public/works/my-sketch/ibayashi_sotsusei_0326/imgs/sotsusei_programming_2.png"
+            alt=""
+          />
+        </button>
+      </div>
+    </section>
+    <div class="sketch-modal" id="sketch-modal" hidden>
+      <div class="modal-backdrop" id="modal-backdrop"></div>
+      <div class="modal-content">
+        <button class="modal-close" id="modal-close" aria-label="閉じる"
+          >×</button
+        >
+        <div class="modal-iframe-wrap" id="modal-iframe-wrap"></div>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<script>
+  const modal = document.getElementById("sketch-modal");
+  const backdrop = document.getElementById("modal-backdrop");
+  const closeBtn = document.getElementById("modal-close");
+  const iframeWrap = document.getElementById("modal-iframe-wrap");
+  const openBtn = document.getElementById("open-sketch-btn");
+
+  function openModal(src) {
+    const iframe = document.createElement("iframe");
+    iframe.src = src;
+    iframe.loading = "lazy";
+    iframe.id = "sketch-frame";
+    iframeWrap.innerHTML = "";
+    iframeWrap.appendChild(iframe);
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+
+    // iframeにフォーカスを移す(既存のキー操作対応の踏襲)
+    iframe.addEventListener("mouseenter", () => {
+      iframe.focus();
+    });
+    iframe.addEventListener("click", () => {
+      iframe.focus();
+    });
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+    iframeWrap.innerHTML = "";
+    document.body.style.overflow = "";
+  }
+
+  openBtn.addEventListener("click", () => {
+    const src = openBtn.dataset.sketchSrc;
+    if (src) {
+      openModal(src);
+    }
+  });
+
+  document.querySelectorAll(".sketch-open-btn img").forEach((el) => {
+    const originalSrc = el.src;
+    el.addEventListener("mouseover", () => {
+      el.src = el.dataset.hoverSrc; //el.datasetの中ではdata-hover-srcはhoverSrcにかわってるらしい
+    });
+    el.addEventListener("mouseout", () => {
+      el.src = originalSrc;
+    });
+  });
+
+  backdrop.addEventListener("click", closeModal);
+  closeBtn.addEventListener("click", closeModal);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.hidden) {
+      closeModal();
+    }
+  });
+</script>

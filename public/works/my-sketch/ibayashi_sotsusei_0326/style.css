@@ -1,0 +1,504 @@
+/* reset css */
+/*
+html5doctor.com Reset Stylesheet
+v1.6.1
+Last Updated: 2010-09-17
+Author: Richard Clark - http://richclarkdesign.com
+Twitter: @rich_clark
+*/
+
+html,
+body,
+div,
+span,
+object,
+iframe,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+abbr,
+address,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+samp,
+small,
+strong,
+sub,
+sup,
+var,
+b,
+i,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+menu,
+nav,
+section,
+summary,
+time,
+mark,
+audio,
+video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  font-size: 100%;
+  vertical-align: baseline;
+  background: transparent;
+
+}
+
+body {
+  line-height: 1;
+}
+
+article,
+aside,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+menu,
+nav,
+section {
+  display: block;
+}
+
+nav ul {
+  list-style: none;
+}
+
+blockquote,
+q {
+  quotes: none;
+}
+
+blockquote:before,
+blockquote:after,
+q:before,
+q:after {
+  content: '';
+  content: none;
+}
+
+a {
+  margin: 0;
+  padding: 0;
+  font-size: 100%;
+  vertical-align: baseline;
+  background: transparent;
+}
+
+/* change colours to suit your needs */
+ins {
+  background-color: #ff9;
+  color: #000;
+  text-decoration: none;
+}
+
+/* change colours to suit your needs */
+mark {
+  background-color: #ff9;
+  color: #000;
+  font-style: italic;
+  font-weight: bold;
+}
+
+del {
+  text-decoration: line-through;
+}
+
+abbr[title],
+dfn[title] {
+  border-bottom: 1px dotted;
+  cursor: help;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* change border colour to suit your needs */
+hr {
+  display: block;
+  height: 1px;
+  border: 0;
+  border-top: 1px solid #cccccc;
+  margin: 1em 0;
+  padding: 0;
+}
+
+input,
+select,
+button {
+  vertical-align: middle;
+  border: 0;
+  outline: none;
+}
+
+select,
+button {
+  border-radius: 5px;
+
+  -webkit-box-shadow: 0 3px 3px rgba(0, 0, 0, .3);
+  box-shadow: 0 3px 3px rgba(0, 0, 0, .3);
+
+}
+
+button {
+  border-radius: 5px;
+  -webkit-box-shadow: 0 3px 3px rgba(0, 0, 0, .3);
+  box-shadow: 0 3px 3px rgba(0, 0, 0, .3);
+  background-color: lightgray;
+}
+
+.kaku {
+  background-color: lightgray;
+  font-size: 20px;
+}
+
+#drawBt:hover {
+  background-color: #ffcbd3;
+}
+
+#drawBt:active {
+  background-color: #ffcbd3;
+  outline: none;
+  box-shadow: 0 0 0 4px #ffeded;
+}
+
+#writeBt:hover {
+  background-color: #d3ede4;
+}
+
+#writeBt:active {
+  background-color: #d3ede4;
+  outline: none;
+  box-shadow: 0 0 0 4px #dffaf3;
+}
+
+.scale {
+  background-color: #606060;
+  color: #ffffff;
+  font-size: 20px;
+}
+
+.scale:hover {
+  background-color: #ffffff;
+  color: #606060;
+
+}
+
+.fieldButton {
+  background-color: #cecece;
+}
+
+.fieldButton:hover {
+  background-color: #ffffff;
+}
+
+
+select[name="joshi"] {
+  background: #b8dad1;
+}
+
+select[name="jutsugo"] {
+  background: #ffdad1;
+}
+
+
+
+input[type="range"] {
+  display: block;
+  -webkit-appearance: none;
+  background-color: #bdc3c7;
+  width: 100px;
+  height: 5px;
+  border-radius: 5px;
+  margin: 0 auto;
+  outline: 0;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  background-color: black;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  transition: .3s ease-in-out;
+}
+
+​ input[type="range"]::-webkit-slider-thumb:hover {
+  background-color: black;
+  border: none;
+}
+
+input[type="range"]::-webkit-slider-thumb:active {
+  transform: scale(1.8);
+}
+
+
+/* beginning of styles */
+html,
+body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  position: fixed;
+  background: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+canvas {
+  display: block;
+  -webkit-overflow-scrolling: touch;
+  overflow: hidden;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+#main {
+  display: flex;
+  flex-direction: row;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: center center;
+}
+
+#mainCanvasContainer {
+  flex-basis: 75%;
+  height: 100%;
+  width: 100%;
+  min-width: 0;
+  position: relative;
+}
+
+#subContainer {
+  flex-basis: 25%;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  min-width: 0;
+}
+
+#fieldContainer {
+  background: #e1e1e1;
+  height: 75%;
+  position: relative;
+  overflow-y: scroll;
+  padding-bottom: 10px;
+}
+
+/*スクロールバー全体*/
+#fieldContainer::-webkit-scrollbar {
+  width: 13px;
+}
+
+/*スクロールバーの軌道*/
+#fieldContainer::-webkit-scrollbar-track {
+  background: #ffffff;
+}
+
+/*スクロールバーの動く部分*/
+#fieldContainer::-webkit-scrollbar-thumb {
+  background: #555555;
+  border: 2px outset #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, .3);
+}
+
+#fileContainer {
+  background: #eee;
+  height: 25%;
+  position: relative;
+  overflow: scroll;
+
+}
+
+/*メニューボタン*/
+.menu-btn {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  height: 70px;
+  width: 80px;
+  justify-content: center;
+  align-items: center;
+  z-index: 90;
+}
+
+.menu-btn span,
+.menu-btn span:before,
+.menu-btn span:after {
+  content: '';
+  display: block;
+  height: 3px;
+  width: 35px;
+  border-radius: 3px;
+  background-color: #000000;
+  position: absolute;
+}
+
+.menu-btn span:before {
+  bottom: 10px;
+}
+
+.menu-btn span:after {
+  top: 10px;
+}
+
+#menu-btn-check {
+  display: none;
+}
+
+.menu-content {
+  width: 100%;
+  height: 70vh;
+  position: fixed;
+  top: 0;
+  left: 100%;
+  /*leftの値を変更してメニューを画面外へ*/
+  z-index: 80;
+  background-color: #000000;
+  opacity: 0.8;
+  transition: all 0.5s;
+  /*アニメーション設定*/
+}
+
+.menuTextImg {
+  height: 10px;
+  width: auto;
+}
+
+.menu-content ul {
+  padding: 70px 0 0 2vw;
+}
+
+.menu-content ul li a {
+  display: block;
+  width: 100%;
+  font-family: "HiraginoSans-W3";
+  font-size: 1.2vw;
+  box-sizing: border-box;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 9px 15px 0.8vw 0;
+  position: relative;
+}
+
+.menu-content ul li {
+  border-bottom: none;
+  list-style: none;
+}
+
+.menu-content ul li a::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-top: solid 2px #000000;
+  border-right: solid 2px #000000;
+  transform: rotate(45deg);
+  position: absolute;
+  right: 11px;
+  top: 16px;
+}
+
+#menu-btn-check:checked~.menu-btn span {
+  background-color: rgba(255, 255, 255, 0);
+  /*メニューオープン時は真ん中の線を透明にする*/
+}
+
+#menu-btn-check:checked~.menu-btn span::before {
+  bottom: 0;
+  transform: rotate(45deg);
+  background-color: #ffffff;
+
+}
+
+#menu-btn-check:checked~.menu-btn span::after {
+  top: 0;
+  transform: rotate(-45deg);
+  background-color: #ffffff;
+}
+
+#menu-btn-check:checked~.menu-content {
+  left: 80%;
+  /*メニューを画面内へ*/
+}
+
+.tsukaikata img {
+  width: 100vw;
+}
+
+.videoBox {
+  text-align: center;
+}
+
+.video {
+  width: 80vw;
+  margin: 0 auto 100px auto;
+}
+
+.background {
+  background: lightgrey;
+}
+
+.titleText {
+  font-size: 30px;
+  color: black;
+  text-align: left;
+  padding: 100px 10vw 50px 10vw;
+}
