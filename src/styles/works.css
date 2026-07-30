@@ -112,11 +112,11 @@ main .works-item #shusei {
 
 main .works-item #shusei::before {
     content: "";
-    background: url(../../public/imgs/20240114_shusei/6_rittai.JPG);
+    background: url(../../public/imgs/20240114_shusei/6_rittai.webp);
 }
 
 main .works-item #shusei:hover {
-    background: url(../../public/imgs/20240114_shusei/6_rittai.JPG);
+    background: url(../../public/imgs/20240114_shusei/6_rittai.webp);
     background-size: cover;
     background-position: center;
 }
@@ -129,11 +129,11 @@ main .works-item #sotsusei {
 
 main .works-item #sotsusei::before {
     content: "";
-    background: url(../../public/imgs/2022sotsusei/1_zentai_compressed.png);
+    background: url(../../public/imgs/2022sotsusei/1_zentai_compressed.webp);
 }
 
 main .works-item #sotsusei:hover {
-    background: url(../../public/imgs/2022sotsusei/1_zentai_compressed.png);
+    background: url(../../public/imgs/2022sotsusei/1_zentai_compressed.webp);
     background-size: cover;
     background-position: center;
 }
@@ -146,11 +146,11 @@ main .works-item #tokyomono {
 
 main .works-item #tokyomono::before {
     content: "";
-    background: url(../../public/imgs/20260505_TokyoMono/0_hyoushi.png);
+    background: url(../../public/imgs/20260505_TokyoMono/0_hyoushi.webp);
 }
 
 main .works-item #tokyomono:hover {
-    background: url(../../public/imgs/20260505_TokyoMono/0_hyoushi.png);
+    background: url(../../public/imgs/20260505_TokyoMono/0_hyoushi.webp);
     background-size: cover;
     background-position: center;
 }
@@ -163,11 +163,11 @@ main .works-item #tkb {
 
 main .works-item #tkb::before {
     content: "";
-    background: url(../../public/imgs/2025TokyoKitsuenjoBinding/0_hyoshi.jpg);
+    background: url(../../public/imgs/2025TokyoKitsuenjoBinding/0_hyoshi.webp);
 }
 
 main .works-item #tkb:hover {
-    background: url(../../public/imgs/2025TokyoKitsuenjoBinding/0_hyoshi.jpg);
+    background: url(../../public/imgs/2025TokyoKitsuenjoBinding/0_hyoshi.webp);
     background-size: cover;
     background-position: center;
 }
@@ -180,28 +180,28 @@ main .works-item #ts2022 {
 
 main .works-item #ts2022::before {
     content: "";
-    background: url(../../public/imgs/2022TokyoScope2/0_samune.png);
+    background: url(../../public/imgs/2022TokyoScope2/0_samune.webp);
 }
 
 main .works-item #ts2022:hover {
-    background: url(../../public/imgs/2022TokyoScope2/0_samune.png);
+    background: url(../../public/imgs/2022TokyoScope2/0_samune.webp);
     background-size: cover;
     background-position: center;
 }
 
 main .works-item #ts2021 {
-    background: url(../../public/imgs/2021TokyoScope/0_samune_2.png);
+    background: url(../../public/imgs/2021TokyoScope/0_samune_2.webp);
     background-size: cover;
     background-position: center;
 }
 
 main .works-item #ts2021::before {
     content: "";
-    background: url(../../public/imgs/2021TokyoScope/0_samune.png);
+    background: url(../../public/imgs/2021TokyoScope/0_samune.webp);
 }
 
 main .works-item #ts2021:hover {
-    background: url(../../public/imgs/2021TokyoScope/0_samune.png);
+    background: url(../../public/imgs/2021TokyoScope/0_samune.webp);
     background-size: cover;
     background-position: center;
 }
@@ -214,11 +214,11 @@ main .works-item #biennare {
 
 main .works-item #biennare::before {
     content: "";
-    background: url(../../public/imgs/2021biennare/0_samune.jpg);
+    background: url(../../public/imgs/2021biennare/0_samune.webp);
 }
 
 main .works-item #biennare:hover {
-    background: url(../../public/imgs/2021biennare/0_samune.jpg);
+    background: url(../../public/imgs/2021biennare/0_samune.webp);
     background-size: cover;
     background-position: center;
 }
@@ -231,11 +231,11 @@ main .works-item #atlas2020 {
 
 main .works-item #atlas2020::before {
     content: "";
-    background: url(../../public/imgs/2020atlas/0_samune.png);
+    background: url(../../public/imgs/2020atlas/0_samune.webp);
 }
 
 main .works-item #atlas2020:hover {
-    background: url(../../public/imgs/2020atlas/0_samune.png);
+    background: url(../../public/imgs/2020atlas/0_samune.webp);
     background-size: cover;
     background-position: center;
 }
@@ -248,11 +248,11 @@ main .works-item #kyokaimou {
 
 main .works-item #kyokaimou::before {
     content: "";
-    background: url(../../public/imgs/2024kyokaimou/3_kakudai.png);
+    background: url(../../public/imgs/2024kyokaimou/3_kakudai.webp);
 }
 
 main .works-item #kyokaimou:hover {
-    background: url(../../public/imgs/2024kyokaimou/3_kakudai.png);
+    background: url(../../public/imgs/2024kyokaimou/3_kakudai.webp);
     background-size: cover;
     background-position: center;
 }
@@ -265,11 +265,11 @@ main .works-item #mizuumi {
 
 main .works-item #mizuumi::before {
     content: "";
-    background: url(../../public/imgs/2020mizuumi/0_mizuumi.png);
+    background: url(../../public/imgs/2020mizuumi/0_mizuumi.webp);
 }
 
 main .works-item #mizuumi:hover {
-    background: url(../../public/imgs/2020mizuumi/0_mizuumi.png);
+    background: url(../../public/imgs/2020mizuumi/0_mizuumi.webp);
     background-size: cover;
     background-position: center;
 }
@@ -282,11 +282,11 @@ main .works-item #konseki {
 
 main .works-item #konseki::before {
     content: "";
-    background: url(../../public/imgs/2022konseki/2_program.png);
+    background: url(../../public/imgs/2022konseki/2_program_1.webp);
 }
 
 main .works-item #konseki:hover {
-    background: url(../../public/imgs/2022konseki/2_program.png);
+    background: url(../../public/imgs/2022konseki/2_program_1.webp);
     background-size: cover;
     background-position: center;
 }
@@ -299,11 +299,11 @@ main .works-item #p5js {
 
 main .works-item #p5js::before {
     content: "";
-    background: url(../../public/imgs/2020programming/0_samune.png);
+    background: url(../../public/imgs/2020programming/0_samune.webp);
 }
 
 main .works-item #p5js:hover {
-    background: url(../../public/imgs/2020programming/0_samune.png);
+    background: url(../../public/imgs/2020programming/0_samune.webp);
     background-size: cover;
     background-position: center;
 }
@@ -316,11 +316,11 @@ main .works-item #tracks {
 
 main .works-item #tracks::before {
     content: "";
-    background: url(../../public/imgs/2020tracks/0_samune.png);
+    background: url(../../public/imgs/2020tracks/0_samune.webp);
 }
 
 main .works-item #tracks:hover {
-    background: url(../../public/imgs/2020tracks/0_samune.png);
+    background: url(../../public/imgs/2020tracks/0_samune.webp);
     background-size: cover;
     background-position: center;
 }
@@ -333,11 +333,11 @@ main .works-item #jackets {
 
 main .works-item #jackets::before {
     content: "";
-    background: url(../../public/imgs/2020ongaku/00_samune.png);
+    background: url(../../public/imgs/2020ongaku/00_samune.webp);
 }
 
 main .works-item #jackets:hover {
-    background: url(../../public/imgs/2020ongaku/00_samune.png);
+    background: url(../../public/imgs/2020ongaku/00_samune.webp);
     background-size: cover;
     background-position: center;
 }

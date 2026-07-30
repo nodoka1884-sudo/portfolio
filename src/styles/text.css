@@ -112,8 +112,20 @@ main .blog .filter-btn.active {
 
 /* 展開してない時 */
 .blog-contains .blog-article:not(.is-expanded) .main-text {
-    max-height: calc(var(--line-h) * 3.5);
+    max-height: calc(var(--line-h) * 4.5);
     overflow: hidden;
+    position: relative;
+}
+
+.blog-contains .blog-article:not(.is-expanded) .main-text::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 6rem;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #b9b9b9);
+    pointer-events: none;
 }
 
 /* 展開状態：制限を解除 */

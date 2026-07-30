@@ -2,20 +2,28 @@
 import Layout from "../../layouts/Layout.astro";
 import "../../styles/reset.css";
 import "../../styles/work.css";
+import "../../styles/programming_sotsusei.css";
 ---
 
 <Layout>
   <main>
     <div class="top-img">
-      <img src={`${import.meta.env.BASE_URL}imgs/2022konseki/2_program.png`} alt="痕跡のダイヤグラム" />
+      <img
+        src={`${import.meta.env.BASE_URL}imgs/2022konseki/1_zentai_top.webp`}
+        alt="痕跡のダイヤグラム"
+      />
     </div>
 
     <div class="title">
       <h1>痕跡のダイヤグラム</h1>
       <h2 class="en-title">Diagram of Remnants</h2>
       <div class="tags">
-        <a href={`${import.meta.env.BASE_URL}?tag=diagram`}><span class="tag">diagram</span></a>
-        <a href={`${import.meta.env.BASE_URL}?tag=programming`}><span class="tag">programming</span></a>
+        <a href={`${import.meta.env.BASE_URL}?tag=diagram`}
+          ><span class="tag">diagram</span></a
+        >
+        <a href={`${import.meta.env.BASE_URL}?tag=programming`}
+          ><span class="tag">programming</span></a
+        >
       </div>
       <p class="date">2020.12</p>
     </div>
@@ -45,27 +53,89 @@ import "../../styles/work.css";
         </p>
       </div>
       <div class="work-imgs">
-        <img src={`${import.meta.env.BASE_URL}imgs/2022konseki/1_zentai.png`} alt="a" />
-        <iframe
-          src={`${import.meta.env.BASE_URL}works/my-sketch/diagram_konseki_1230/index.html`}
-          style="width: 100%; height: auto; border: none;"
-          title="konseki"
-          id="sketch-frame"
-        >
-        </iframe>
+        <img
+          src={`${import.meta.env.BASE_URL}imgs/2022konseki/1_zentai.webp`}
+          alt="a"
+        />
+        <button
+          class="sketch-open-btn"
+          id="open-sketch-btn"
+          data-sketch-src={`${import.meta.env.BASE_URL}works/my-sketch/diagram_konseki_1230/index.html`}
+          ><img
+            src={`${import.meta.env.BASE_URL}works/my-sketch/diagram_konseki_1230/imgs/2_program_1.webp`}
+            data-hover-src={`${import.meta.env.BASE_URL}works/my-sketch/diagram_konseki_1230/imgs/2_program_2.webp`}
+            alt=""
+          />
+        </button>
       </div>
     </section>
+    <div class="sketch-modal" id="sketch-modal" hidden>
+      <div class="modal-backdrop" id="modal-backdrop"></div>
+      <div class="modal-content">
+        <button class="modal-close" id="modal-close" aria-label="閉じる"
+          >×</button
+        >
+        <div class="modal-iframe-wrap" id="modal-iframe-wrap"></div>
+      </div>
+    </div>
   </main>
 </Layout>
 
 <script>
-  const frame = document.getElementById("sketch-frame");
+  const modal = document.getElementById("sketch-modal");
+  const backdrop = document.getElementById("modal-backdrop");
+  const closeBtn = document.getElementById("modal-close");
+  const iframeWrap = document.getElementById("modal-iframe-wrap");
+  const openBtn = document.getElementById("open-sketch-btn");
 
-  frame.addEventListener("mouseenter", () => {
-    frame.focus();
+  function openModal(src) {
+    const iframe = document.createElement("iframe");
+    iframe.src = src;
+    iframe.loading = "lazy";
+    iframe.id = "sketch-frame";
+    iframeWrap.innerHTML = "";
+    iframeWrap.appendChild(iframe);
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+
+    // iframeにフォーカスを移す(既存のキー操作対応の踏襲)
+    iframe.addEventListener("mouseenter", () => {
+      iframe.focus();
+    });
+    iframe.addEventListener("click", () => {
+      iframe.focus();
+    });
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+    iframeWrap.innerHTML = "";
+    document.body.style.overflow = "";
+  }
+
+  openBtn.addEventListener("click", () => {
+    const src = openBtn.dataset.sketchSrc;
+    if (src) {
+      openModal(src);
+    }
   });
 
-  frame.addEventListener("click", () => {
-    frame.focus();
+  // モーダルを開く画像、ホバー
+  document.querySelectorAll(".sketch-open-btn img").forEach((el) => {
+    const originalSrc = el.src;
+    el.addEventListener("mouseover", () => {
+      el.src = el.dataset.hoverSrc; //el.datasetの中ではdata-hover-srcはhoverSrcにかわってるらしい
+    });
+    el.addEventListener("mouseout", () => {
+      el.src = originalSrc;
+    });
+  });
+
+  backdrop.addEventListener("click", closeModal);
+  closeBtn.addEventListener("click", closeModal);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.hidden) {
+      closeModal();
+    }
   });
 </script>

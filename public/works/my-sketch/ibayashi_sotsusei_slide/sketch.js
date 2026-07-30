@@ -185,11 +185,11 @@ function circleDrawing() {
 function arrowDrawing() {
   al = lArrow.height / lArrow.width;
   ar = rArrow.height / rArrow.width;
-  lArrowW = 50 * scl;
+  lArrowW = 80 * scl;
   lArrowH = lArrowW * ar;
-  rArrowW = 50 * scr;
+  rArrowW = 80 * scr;
   rArrowH = rArrowW * ar;
-  let margin = 55;
+  let margin = 150;
   let pageL = margin;
   let pageR = width - margin;
   if (mode == 0) {
@@ -207,7 +207,7 @@ function arrowDrawing() {
 }
 
 function lArrowSizeChange() {
-  if (mouseX >= 30 && mouseX <= 30 + 50
+  if (mouseX >= 150 && mouseX <= 150 + 50
     && mouseY >= height / 2 - lArrow.height / 2 && mouseY <= height / 2 + lArrow.height / 2) {
     scl += (1.8 - scl) / 15.0;
   } else {
@@ -215,7 +215,7 @@ function lArrowSizeChange() {
   }
 }
 function rArrowSizeChange() {
-  if (mouseX <= width - 30 && mouseX >= width - 30 - 50
+  if (mouseX <= width - 150 && mouseX >= width - 150 - 50
     && mouseY >= height / 2 - rArrow.height / 2 && mouseY <= height / 2 + rArrow.height / 2) {
     scr += (1.8 - scr) / 15.0;
   } else {
