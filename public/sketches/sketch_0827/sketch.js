@@ -28,7 +28,7 @@ function draw() {
   background(0, 0, 0);
   fill(255, 150, 150);
   noStroke();
-  textFont("YuMinchoStd-D");
+  textFont("Noto Sans JP");
   textAlign(CENTER, BOTTOM);
   textSize(fSize);
   text(st, width / 2, height / 2);  //文字、ｘ、ｙ　文字を書くための関数

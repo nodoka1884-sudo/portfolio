@@ -223,10 +223,13 @@ function rArrowSizeChange() {
   }
 }
 
+let lastTapTime = 0;
 
+function handleTap() {
+  const now = millis();
+  if (now - lastTapTime < 300) return; // 300ms以内の連続発火は無視
+  lastTapTime = now;
 
-
-function mouseClicked() {
   if (mode > 0) {
     for (let i = 0; i < cXs.length; i++) {
       let cX = cXs[i];
@@ -268,6 +271,18 @@ function mouseClicked() {
     }
   }
 }
+
+function touchStarted() {
+  handleTap();
+  return false; // スクロールなどのデフォルト動作を抑制
+}
+
+function mouseClicked() {
+  handleTap();
+}
+
+
+
 class DisplayRect {
   constructor() {
     this.x = 0;   //現実の座標

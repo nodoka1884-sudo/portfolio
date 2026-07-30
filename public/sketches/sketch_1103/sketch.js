@@ -29,7 +29,7 @@ let buttonY;
 let w = 100;
 let h = 50;
 
-let s = 14;
+let s = 28;
 
 
 const DESIGN_W = 1920;
@@ -155,7 +155,7 @@ function draw() {
 
   if (oshita == true && mouseX < buttonX + w / 2 && mouseX > buttonX - w / 2
     && mouseY < buttonY + h / 2 && mouseY > buttonY - h / 2) {
-    textSize(22);
+    textSize(40);
     textAlign(CENTER, BOTTOM);
     textFont("YuGo-Medium");
     noStroke();
@@ -190,7 +190,7 @@ function draw() {
     s = s + (20 - s) / 20.0;
   }
   textSize(s);
-  textFont("YuGo-Medium");
+  textFont("Noto Sans JP");
 
   textAlign(CENTER, CENTER);
   noStroke();

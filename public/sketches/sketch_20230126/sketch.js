@@ -33,25 +33,7 @@ function draw() {
   translate(width / 2, height / 2);
   dotX = width / 5 * cos(frameCount % 360);
   dotY = height / 4 * sin(num * frameCount % 360);
-  /*  r += add;
-    if(r >= 100){
-      r = 100;
-      add *= -1;
-    }else if(r <= 0){
-      r = 0;
-      add *= -1;
-    }
-    */
-  /*c += add;
-   if(c >= 100){
-     c = 100;
-     add *= -1;
-   }else if(c <= 0){
-     c = 0;
-     add *= -1;
-   }
-   print(c);
-   */
+
   c = height * sin(frameCount);
   r = height / 4 * sin(frameCount) / 2;
   background(50, 10);
@@ -64,6 +46,16 @@ function draw() {
 
 }
 
-function mouseClicked() {
+function handleTap() {
   num += 1;
+}
+
+function touchStarted() {
+  //console.log("タッチされました");
+  handleTap()
+  return false;
+}
+
+function mouseClicked() {
+  handleTap()
 }

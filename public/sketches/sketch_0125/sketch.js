@@ -22,6 +22,12 @@ function draw() {
   squareRecursion(60, 60, width - 120, count);
 
 }
+
+function touchEnded() {
+  redraw();
+  return false;
+}
+
 function mouseClicked() {
   redraw(); // マウスが動くたびに draw() を1回だけ再実行する
 }

@@ -96,8 +96,6 @@ function fitCanvasToWindow() {
 }
 
 
-
-
 function draw() {
   background(0, 0, 50);  //背景色を指定して1回だけ塗る。
 
@@ -118,7 +116,7 @@ function draw() {
 
   rect(buttonX2, height - (buttonY + buttonH), buttonW, buttonH);
   fill(0, 0, 0);
-  textSize(24);
+  textSize(36);
   textFont("HelveticaNeue-Medium");
 
   textAlign(CENTER, CENTER);
@@ -179,14 +177,15 @@ function draw() {
 
     noStroke();
     fill(0, 0, iro);
-    textSize(24);
+    textSize(36);
     textFont("HiraginoSans-W4");
     textAlign(CENTER, CENTER);
     text(kyoju[i].name, tx[i], ty[i]);
 
   }
 }
-function mouseClicked() {
+
+function handleTap() {
   //  hayasa = 0;
   rect(buttonX1, height - (buttonY + buttonH), buttonW, buttonH);
   rect(buttonX2, height - (buttonY + buttonH), buttonW, buttonH);
@@ -197,4 +196,14 @@ function mouseClicked() {
     && mouseX > buttonX1 && mouseX < buttonX1 + buttonW && mouseY > height - (buttonY + buttonH) && mouseY < height - (buttonY + buttonH) + buttonH) {
     oshita = false;
   }
+}
+
+function touchStarted() {
+  //console.log("タッチされました");
+  handleTap()
+  return false;
+}
+
+function mouseClicked() {
+  handleTap()
 }

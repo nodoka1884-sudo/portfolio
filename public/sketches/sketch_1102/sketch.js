@@ -89,16 +89,17 @@ function draw() {
   if (mouseIsPressed == false) {
     textSize(mojiS);
     textStyle(BOLD);
-    //  textFont("BodoniSvtyTwoITCTT-Bold");
     textAlign(CENTER, CENTER);
     fill(frameCount % 360, 100, 80, 100);
     let moji = "CIRCLE"
-    //let mojiX = textWidth(moji);
     text(moji, cX, cY);
   }
 }
 
-function mousePressed() {
+
+
+
+function handleTap() {
   addX = random(-5, 5);
   addY = random(-5, 4);
 
@@ -109,4 +110,15 @@ function mousePressed() {
   //r = random(10,200);
 
   mojiS = random(20, 120);
+}
+
+function touchStarted() {
+  //console.log("タッチされました");
+  handleTap()
+  return false;
+}
+
+
+function mousePressed() {
+  handleTap()
 }

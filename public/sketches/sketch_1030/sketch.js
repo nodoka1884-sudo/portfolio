@@ -17,6 +17,8 @@ function setup() {
   slider.position(750, y);
   slider.style('width', '440px');
 
+  slider.addClass('custom-slider');
+
   mojiX = width / 2;
   mojiY = height / 2;
 
@@ -28,7 +30,6 @@ function fitCanvasToWindow() {
   const container = document.getElementById('canvas-container');
   container.style.transform = `scale(${scaleFactor})`;
   container.style.transformOrigin = 'center center';
-
 }
 
 function windowResized() {
@@ -52,7 +53,7 @@ function draw() {
 
   noStroke();
   fill(10, 0, 95);
-  textFont("TsukuARdGothic-Bold");
+  textFont("Zen Maru Gothic", 500);
   textAlign(CENTER, CENTER);
   textSize(60);
   text("珈琲", mojiX, mojiY - 25);

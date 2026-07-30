@@ -82,11 +82,9 @@ class Meishi {
     textSize(this.tSize);
     let w = textWidth(this.name);
     let h = textAscent() + textDescent();
-    if (realMouseX >= (this.x - w / 2 + offX) * sf && realMouseX <= (this.x + w / 2 + offX) * sf && realMouseY >=
-      (this.y - h / 2 + offY) * sf && realMouseY <= (this.y + h / 2 + offY) * sf) {
-      return true;
-    } else {
-      return false;
-    }
+    let result = realMouseX >= (this.x - w / 2 + offX) * sf && realMouseX <= (this.x + w / 2 + offX) * sf && realMouseY >=
+      (this.y - h / 2 + offY) * sf && realMouseY <= (this.y + h / 2 + offY) * sf;
+
+    return result;
   }
 }

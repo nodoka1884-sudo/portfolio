@@ -85,10 +85,22 @@ function draw() {
   }
 }
 
-function mousePressed() {
+function handleTap() {
   if (oshita == false) {
     oshita = true;
   } else if (oshita == true) {
     oshita = false;
   }
+}
+
+function touchStarted() {
+  //console.log("タッチされました");
+  handleTap()
+  return false;
+}
+
+
+
+function mousePressed() {
+  handleTap()
 }

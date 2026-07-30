@@ -373,8 +373,12 @@ canvas {
   top: 10px;
   right: 10px;
   display: flex;
-  height: 70px;
-  width: 80px;
+  height: 6vw;
+  width: 7vw;
+  max-height: 50px;
+  max-width: 60px;
+  min-height: 30px;
+  min-width: 35px;
   justify-content: center;
   align-items: center;
   z-index: 90;
@@ -385,19 +389,43 @@ canvas {
 .menu-btn span:after {
   content: '';
   display: block;
-  height: 3px;
-  width: 35px;
+  height: 0.3vw;
+  width: 3.5vw;
+  max-height: 3px;
+  max-width: 30px;
+  min-height: 2px;
+  min-width: 18px;
   border-radius: 3px;
   background-color: #000000;
   position: absolute;
 }
 
 .menu-btn span:before {
-  bottom: 10px;
+  bottom: 1.1vw;
 }
 
 .menu-btn span:after {
-  top: 10px;
+  top: 1.1vw;
+}
+
+@media screen and (min-width: 1280px) {
+  .menu-btn span:before {
+    bottom: 8px;
+  }
+
+  .menu-btn span:after {
+    top: 8px;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .menu-btn span:before {
+    bottom: 6px;
+  }
+
+  .menu-btn span:after {
+    top: 6px;
+  }
 }
 
 #menu-btn-check {

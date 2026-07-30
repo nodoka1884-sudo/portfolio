@@ -51,6 +51,9 @@ function setup() {
   cnv.elt.addEventListener('mousemove', updateRealMouse);
   cnv.elt.addEventListener('mousedown', updateRealMouse);
 
+  cnv.elt.addEventListener('touchstart', updateRealMouseTouch, { passive: false });
+  cnv.elt.addEventListener('touchmove', updateRealMouseTouch, { passive: false });
+
   let sentence = new Sentence();
   sentences.push(sentence);
   let set = new FieldSet(sentence);
@@ -61,11 +64,21 @@ function setup() {
   expBt.position(30, 30);
   expBt.mousePressed(expBtClicked);
   expBt.class("scale");
+  expBt.elt.addEventListener('touchstart', function (e) {
+    e.stopPropagation();
+    expBtClicked();
+  }, { passive: true });
+  expBt.attribute("type", "button");
   shrBt = createButton("−");
   shrBt.parent("mainCanvasContainer");
   shrBt.position(30, 65);
   shrBt.mousePressed(shrBtClicked);
   shrBt.class("scale");
+  shrBt.elt.addEventListener('touchstart', function (e) {
+    e.stopPropagation();
+    shrBtClicked();
+  }, { passive: true });
+  shrBt.attribute("type", "button");
   saveNameField = createInput();
   saveNameField.parent(fileContainerName);
   saveNameField.position(30, 110); //このposition()内のheightって何？
@@ -73,22 +86,37 @@ function setup() {
   saveBt.parent(fileContainerName);
   saveBt.position(200, 110);
   saveBt.mousePressed(saveBtClicked);
+  saveBt.elt.addEventListener('touchstart', function (e) {
+    e.stopPropagation();
+    saveBtClicked();
+  }, { passive: true });
+  saveBt.attribute("type", "button");
   fileSelect = createSelect();
   fileSelect.parent(fileContainerName);
   fileSelect.position(30, 80);
-  listFiles();
+  //listFiles();
   drawBt = createButton("DRAW");
   drawBt.parent(fileContainerName);
   drawBt.position(120, 30);
   drawBt.mousePressed(drawBtClicked);
   drawBt.class("kaku");
   drawBt.id("drawBt");
+  drawBt.elt.addEventListener('touchstart', function (e) {
+    e.stopPropagation(); // p5.jsのグローバルtouchStartedに処理が渡らないようにする
+    drawBtClicked();
+  }, { passive: true });
+  drawBt.attribute("type", "button");
   writeBt = createButton("WRITE");
   writeBt.parent(fileContainerName);
   writeBt.position(30, 30);
   writeBt.mousePressed(writeBtClicked);
   writeBt.class("kaku");
   writeBt.id("writeBt");
+  writeBt.elt.addEventListener('touchstart', function (e) {
+    e.stopPropagation(); // p5.jsのグローバルtouchStartedに処理が渡らないようにする
+    writeBtClicked();
+  }, { passive: true });
+  writeBt.attribute("type", "button");
   document.getElementById('writeBt').style.backgroundColor = "#d3ede4";
 
   sliderX = DESIGN_W * 0.75 - 160; // cnv.parent().offsetWidth の代わりに固定値を使う
@@ -225,14 +253,19 @@ function defaultText(x, y) {
   textSize(25);
   text("A", x + 120 + 15, y + 45 + 2.5);
 }
-function addBtPressed(e) {
-  let lastSet = fieldSets[fieldSets.length - 1];
-  print("lastset:" + lastSet);
+function addBtPressed(theSet) {
+  // theSet が渡された場合はその位置を基準にし、渡されなかった場合は最後尾を基準にする
+  let baseSet = theSet || fieldSets[fieldSets.length - 1];
   let sentence = new Sentence();
   sentences.push(sentence);
   let set = new FieldSet(sentence);
   fieldSets.push(set);
-  set.setPosition(30, lastSet.y + lastSet.h + 25);
+  // 基準となった FieldSet の下に追加
+  if (baseSet) {
+    set.setPosition(30, baseSet.y + baseSet.h + 25);
+  } else {
+    set.setPosition(30, 50);
+  }
 }
 function minusBtPressed(theSet) {
   let newSentences = new Array(0);
@@ -476,10 +509,10 @@ function updateRealMouse(e) {
 
 function mousePressed() {
   mouseIsDragging = true;
+  console.log("mousePressed: realMouseX=" + realMouseX + " realMouseY=" + realMouseY + " sf=" + sf + " offX=" + offX + " offY=" + offY);
   for (let i = 0; i < sentences.length; i++) {
     sentences[i].onMousePressed();
   }
-
   if (drawMode == true) {
     let drawPt = new DrawPoint();
     drawPts = new Array();
@@ -489,7 +522,6 @@ function mousePressed() {
   }
   pWeightSliderValue = tWeightSlider.value();
   pSizeSliderValue = tSizeSlider.value();
-
 }
 function mouseDragged() {
   mouseIsDragging = true;
@@ -716,17 +748,91 @@ function mouseReleased() {
     );
   }
 }
+let touchStartX = 0;
+let touchStartY = 0;
+let lastTapTime = 0;
+let lastTouchEndTime = 0;
+
+function updateRealMouseTouch(e) {
+  if (e && e.touches && e.touches.length > 0) {
+    const touch = e.touches[0];
+    const rect = cnv.elt.getBoundingClientRect();
+    const scaleX = width / rect.width;
+    const scaleY = height / rect.height;
+    realPMouseX = realMouseX;
+    realPMouseY = realMouseY;
+    realMouseX = (touch.clientX - rect.left) * scaleX;
+    realMouseY = (touch.clientY - rect.top) * scaleY;
+  }
+}
+
+function touchStarted() {
+  // canvas以外(スライダーやボタン)がタッチされた場合は何もしない
+  if (touches.length > 0 && !isTouchOnCanvas(event)) {
+    return true; // ブラウザの標準動作を許可
+  }
+  updateRealMouseTouch();
+  touchStartX = realMouseX;
+  touchStartY = realMouseY;
+  mousePressed();
+  return false;
+}
+
+function touchMoved() {
+  if (event && !isTouchOnCanvas(event)) {
+    return true;
+  }
+  mouseDragged();
+  return false;
+}
+
+function touchEnded() {
+  if (event && !isTouchOnCanvas(event)) {
+    return true;
+  }
+  mouseReleased();
+  const d = dist(touchStartX, touchStartY, realMouseX, realMouseY);
+  if (d < 20) {
+    const now = millis();
+    if (now - lastTouchEndTime < 300) {
+      doubleClicked();
+      lastTouchEndTime = 0;
+    } else {
+      handleTap();
+      lastTouchEndTime = now;
+    }
+  }
+  return false;
+}
+
+function isTouchOnCanvas(e) {
+  console.log("touch target tagName:", e.target.tagName, e.target);
+  if (e.target && e.target.tagName === "CANVAS") {
+    return true;
+  }
+  return false;
+}
+
 function mouseClicked() {
+  handleTap();
+}
+
+function handleTap() {
+  const now = millis();
+  if (now - lastTapTime < 300) return;
+  lastTapTime = now;
+
   for (let i = 0; i < sentences.length; i++) {
     let sentence = sentences[i];
     for (let j = 0; j < sentence.meishis.length; j++) {
-      let meishi = sentence.meishis[j]
+      let meishi = sentence.meishis[j];
       if (meishi.isSelected == true && pWeightSliderValue == cWeightSliderValue && pSizeSliderValue == cSizeSliderValue) {
         meishi.isSelected = false;
       }
     }
   }
 }
+
 function get_ajax_headers(phpFileName, xmlhttp, async) {
   if (async == null) async = true;
   xmlhttp.open("POST", phpFileName, async);

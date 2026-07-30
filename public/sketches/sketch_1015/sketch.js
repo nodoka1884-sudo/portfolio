@@ -102,7 +102,7 @@ function draw() {
 
 }
 
-function mousePressed() {
+function handleTap() {
   oshita = false;
   let kyori = dist(enX1, y, mouseX, mouseY);
   if (kyori < r) {
@@ -117,4 +117,15 @@ function mousePressed() {
   if (kaetta == true && kyori < r) {
     kaetta = false;
   }
+}
+
+function touchStarted() {
+  //console.log("タッチされました");
+  handleTap()
+  return false;
+}
+
+
+function mousePressed() {
+  handleTap()
 }

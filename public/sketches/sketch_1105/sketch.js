@@ -48,7 +48,13 @@ function draw() {
 	}
 }
 
+function touchEnded() {
+	hensuu += 1000;
+	redraw();
+	return false;
+}
+
 function mouseClicked() {
 	hensuu += 1000;
-	redraw(); // マウスが動くたびに draw() を1回だけ再実行する
+	redraw();
 }

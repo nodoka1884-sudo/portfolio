@@ -165,7 +165,7 @@ function draw() {
 
   //テキスト
   textAlign(CENTER, CENTER);
-  textFont("PA1GothicStdN-Regular")
+  textFont("Noto Sans JP")
   textSize(24);
   let tM = "あけおめです〜！\n2023年もよろしくお願いします！"
   //let tW = textWidth(tM);

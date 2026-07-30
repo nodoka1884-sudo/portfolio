@@ -17,6 +17,11 @@ function windowResized() {
 function draw() {
   tile();
 }
+function touchEnded() {
+  redraw();
+  return false;
+}
+
 function mouseClicked() {
   redraw(); // マウスが動くたびに draw() を1回だけ再実行する
 }

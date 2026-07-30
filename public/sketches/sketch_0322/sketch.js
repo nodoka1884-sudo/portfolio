@@ -38,7 +38,7 @@ function draw() {
     noLoop();
   }
   noFill();
-  strokeWeight(0.5);
+  strokeWeight(1.25);
   stroke(0, 80, 80, 80);
 
   beginShape();
@@ -53,9 +53,21 @@ function draw() {
   count += 2;
 }
 
-function mouseClicked() {
+
+function handleTap() {
   redraw();
   background("#eae7db");  //背景色を指定して1回だけ塗る。
   count = 0;
   n += 1;
 }
+
+function touchStarted() {
+  //console.log("タッチされました");
+  handleTap()
+  return false;
+}
+
+function mouseClicked() {
+  handleTap()
+}
+

@@ -165,7 +165,7 @@ function draw() {
 
 }
 
-function mouseClicked() {
+function handleTap() {
   clickV += 1;
   if (mode == 0) {
     if (clickV > 36) {
@@ -200,3 +200,14 @@ function mouseClicked() {
     }
   }
 }
+
+function touchStarted() {
+  //console.log("タッチされました");
+  handleTap()
+  return false;
+}
+
+function mouseClicked() {
+  handleTap()
+}
+
