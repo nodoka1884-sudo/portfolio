@@ -24,11 +24,11 @@ main .blog .filter-bar {
     display: flex;
     gap: 1rem;
     flex-wrap: wrap;
-    margin-bottom: 4.75rem;
+    margin-bottom: 3.75rem;
 }
 
 main .blog .filter-btn {
-    font-size: 15px;
+    font-size: 0.75rem;
     font-weight: 500;
     letter-spacing: 0.06em;
     color: #646464;
@@ -116,31 +116,15 @@ main .blog .filter-btn.active {
     overflow: hidden;
 }
 
-/* グラデーション、いるか？ */
-/* .blog-contains .blog-article:not(.is-expanded) .main-text::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: calc(var(--line-h) * 2);
-    background: linear-gradient(to bottom, transparent 0%, var(--card-bg) 100%);
-    pointer-events: none;
-} */
-
 /* 展開状態：制限を解除 */
 .blog-contains .blog-article.is-expanded .main-text {
     max-height: none;
 }
 
-/* .blog-contains .blog-article.is-expanded .main-text::after {
-    display: none;
-} */
-
 /* Read Moreボタン */
 .blog-contains .blog-article .read-more-btn {
     display: block;
-    margin-top: 8px;
+    margin-top: 1.25rem;
     background: none;
     border: none;
     cursor: pointer;
@@ -149,6 +133,7 @@ main .blog .filter-btn.active {
     color: #646464;
     opacity: 1;
     font-size: 0.75rem;
+    line-height: 1;
 }
 
 .blog-contains .blog-article .read-more-btn:hover {
@@ -159,9 +144,6 @@ main .blog .filter-btn.active {
 .blog-contains .blog-article .read-more-btn.is-hidden {
     display: none;
 }
-
-
-
 
 
 .wrapper .blog-contains .blog-article .title-tag-wrapper .blog-title {
@@ -188,13 +170,9 @@ main .blog .filter-btn.active {
     position: relative;
 }
 
-.wrapper .blog-contains .blog-article .main-text .m-t-paragraph {
-    margin-top: 0;
-    margin-bottom: 1.867em;
-}
 
 .wrapper .blog-contains .blog-article .sub-text {
-    font-size: 13px;
+    font-size: 0.75rem;
     color: #646464;
     letter-spacing: 0.07em;
     line-height: 1.692;
