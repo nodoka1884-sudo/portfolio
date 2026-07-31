@@ -26,6 +26,15 @@ main {
     }
 }
 
+
+@media screen and (max-width: 768px) {
+    main {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+}
+
+
 /*トプ画*/
 
 .top-img img {
@@ -55,6 +64,8 @@ main {
     line-height: 1.5;
     margin-bottom: 0.3125rem;
 }
+
+
 
 .title .en-title {
     font-size: 1rem;
@@ -111,6 +122,10 @@ main {
 
     }
 
+    .title h1 .sub-title {
+        font-size: 0.9rem;
+    }
+
     .title .en-title {
         font-size: 0.75rem;
         margin-bottom: 0.625rem;
@@ -142,9 +157,7 @@ main {
     .explanation {
         display: flex;
         flex-direction: column;
-        gap: 1.75rem;
-        margin: 5rem auto 2rem auto;
-
+        gap: 3.5rem;
     }
 
     .explanation .text {
@@ -212,6 +225,12 @@ main {
 .explanation .work-imgs .sketch-open-btn {
     border: none;
 }
+
+.explanation .work-imgs .sketch-open-btn img {
+    display: block;
+}
+
+
 
 
 .explanation .work-imgs iframe {

@@ -43,6 +43,8 @@ let realPMouseY = 0;
 const DESIGN_W = 1920;
 const DESIGN_H = 1080;
 
+let isDraggingAnything = false;
+
 function setup() {
   cnv = createCanvas(DESIGN_W * 0.75, DESIGN_H); // #mainCanvasContainerの75%相当のサイズ
   cnv.parent("mainCanvasContainer");
@@ -79,21 +81,21 @@ function setup() {
     shrBtClicked();
   }, { passive: true });
   shrBt.attribute("type", "button");
-  saveNameField = createInput();
-  saveNameField.parent(fileContainerName);
-  saveNameField.position(30, 110); //このposition()内のheightって何？
-  saveBt = createButton("保存する");
-  saveBt.parent(fileContainerName);
-  saveBt.position(200, 110);
-  saveBt.mousePressed(saveBtClicked);
-  saveBt.elt.addEventListener('touchstart', function (e) {
-    e.stopPropagation();
-    saveBtClicked();
-  }, { passive: true });
-  saveBt.attribute("type", "button");
-  fileSelect = createSelect();
-  fileSelect.parent(fileContainerName);
-  fileSelect.position(30, 80);
+  // saveNameField = createInput();
+  // saveNameField.parent(fileContainerName);
+  // saveNameField.position(30, 110); //このposition()内のheightって何？
+  // saveBt = createButton("保存する");
+  // saveBt.parent(fileContainerName);
+  // saveBt.position(200, 110);
+  // saveBt.mousePressed(saveBtClicked);
+  // saveBt.elt.addEventListener('touchstart', function (e) {
+  //   e.stopPropagation();
+  //   saveBtClicked();
+  // }, { passive: true });
+  // saveBt.attribute("type", "button");
+  // fileSelect = createSelect();
+  // fileSelect.parent(fileContainerName);
+  // fileSelect.position(30, 80);
   //listFiles();
   drawBt = createButton("DRAW");
   drawBt.parent(fileContainerName);
@@ -509,10 +511,19 @@ function updateRealMouse(e) {
 
 function mousePressed() {
   mouseIsDragging = true;
-  console.log("mousePressed: realMouseX=" + realMouseX + " realMouseY=" + realMouseY + " sf=" + sf + " offX=" + offX + " offY=" + offY);
   for (let i = 0; i < sentences.length; i++) {
     sentences[i].onMousePressed();
   }
+
+  isDraggingAnything = false;
+  for (let i = 0; i < sentences.length; i++) {
+    for (let j = 0; j < sentences[i].meishis.length; j++) {
+      if (sentences[i].meishis[j].isDragging) {
+        isDraggingAnything = true;
+      }
+    }
+  }
+
   if (drawMode == true) {
     let drawPt = new DrawPoint();
     drawPts = new Array();
@@ -555,6 +566,7 @@ function mouseDragged() {
 
 function mouseReleased() {
   mouseIsDragging = false;
+  isDraggingAnything = false;
   cWeightSliderValue = tWeightSlider.value();
   cSizeSliderValue = tSizeSlider.value();
 
@@ -766,28 +778,28 @@ function updateRealMouseTouch(e) {
   }
 }
 
-function touchStarted() {
+function touchStarted(e) {
   // canvas以外(スライダーやボタン)がタッチされた場合は何もしない
-  if (touches.length > 0 && !isTouchOnCanvas(event)) {
+  if (touches.length > 0 && !isTouchOnCanvas(e)) {
     return true; // ブラウザの標準動作を許可
   }
   updateRealMouseTouch();
   touchStartX = realMouseX;
   touchStartY = realMouseY;
   mousePressed();
-  return false;
+  return isDraggingAnything ? false : true;
 }
 
-function touchMoved() {
-  if (event && !isTouchOnCanvas(event)) {
+function touchMoved(e) {
+  if (e && !isTouchOnCanvas(e)) {
     return true;
   }
   mouseDragged();
-  return false;
+  return isDraggingAnything ? false : true;
 }
 
-function touchEnded() {
-  if (event && !isTouchOnCanvas(event)) {
+function touchEnded(e) {
+  if (e && !isTouchOnCanvas(e)) {
     return true;
   }
   mouseReleased();

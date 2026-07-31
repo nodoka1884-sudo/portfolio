@@ -1,27 +1,78 @@
+---
+import "../../src/styles/reset.css";
+export interface Props {
+	title: string;
+	description: string;
+	ogType?: string;
+	ogImage?: string;
+	ogDescription?: string;
+}
+
+const {
+	title,
+	description,
+	ogType = "website",
+	ogImage = "/ogp/ogp_index.webp",
+	ogDescription,
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImageURL = new URL(ogImage, Astro.site);
+---
+
 <!doctype html>
-<html lang="en">
+<html lang="ja">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+
+		<title>{title} | Nodoka Ibayashi Website</title>
+
+		<meta name="description" content={description} />
+		<!-- OGP -->
+		<meta property="og:title" content={title} />
+		<meta
+			property="og:description"
+			content={ogDescription ?? description}
+		/>
+		<meta property="og:image" content={ogImageURL} />
+		<meta property="og:url" content={canonicalURL} />
+		<meta property="og:type" content={ogType} />
+
+		<!-- Twitter Card -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta
+			name="twitter:description"
+			content={ogDescription ?? description}
+		/>
+		<meta name="twitter:image" content={ogImageURL} />
+
+		<link rel="canonical" href={canonicalURL} />
+
+		<link rel="icon" href={`${import.meta.env.BASE_URL}favicon_tori.ico`} />
+		<link
+			rel="apple-touch-icon"
+			href={`${import.meta.env.BASE_URL}favicon_tori.png`}
+			sizes="180x180"
+		/>
 		<link
 			rel="icon"
-			type="image/svg+xml"
-			href={`${import.meta.env.BASE_URL}favicon_tori.ico`}
+			type="image/png"
+			href={`${import.meta.env.BASE_URL}favicon_tori.png`}
+			sizes="192x192"
 		/>
-		<link rel="icon" href={`${import.meta.env.BASE_URL}favicon_tori.ico`} />
-		<link rel="stylesheet" href="../../src/styles/reset.css" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
 			href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
 			rel="stylesheet"
 		/>
-		<meta name="generator" content={Astro.generator} />
-		<title>Nodoka Ibayashi Website</title>
 		<script>
 			(function (d) {
 				var config = {
-						kitId: "msg3zzn",
+						kitId: "oxi6cxl",
 						scriptTimeout: 3000,
 						async: true,
 					},
@@ -51,124 +102,112 @@
 			})(document);
 		</script>
 	</head>
-</html>
+	<body>
+		<div id="img-container"></div>
+		<header>
+			<h1><a href={import.meta.env.BASE_URL}>Nodoka Ibayashi</a></h1>
+			<nav>
+				<ul class="nav-wrapper">
+					<li class="nav-item">
+						<a href={import.meta.env.BASE_URL}
+							>works<span class="nav-ja">制作物</span></a
+						>
+					</li>
+					<li class="nav-item">
+						<a href={`${import.meta.env.BASE_URL}text`}
+							>text<span class="nav-ja">雑記</span></a
+						>
+					</li>
+					<li class="nav-item">
+						<a href={`${import.meta.env.BASE_URL}about`}
+							>about<span class="nav-ja">略歴など</span></a
+						>
+					</li>
+				</ul>
+			</nav>
+		</header>
+		<slot />
+		<script define:vars={{ base: import.meta.env.BASE_URL }}>
+			const imageSources = [
+				base + "tori/tori_noble.png",
+				base + "tori/tori_noble2.png",
+				base + "tori/tori_noble3.png",
+				base + "tori/tori_noble4.png",
+				base + "tori/tori_noble5.png",
+				base + "tori/tori_noble6.png",
+				base + "tori/tori_noble7.png",
+				base + "tori/tori_noble8.png",
+				base + "tori/tori_noble9.png",
+			];
 
-<body>
-	<div id="img-container"></div>
-	<header>
-		<h1><a href={import.meta.env.BASE_URL}>Nodoka Ibayashi</a></h1>
-		<nav>
-			<ul class="nav-wrapper">
-				<li class="nav-item">
-					<a href={import.meta.env.BASE_URL}
-						>works<span class="nav-ja">制作物</span></a
-					>
-				</li>
-				<li class="nav-item">
-					<a href={`${import.meta.env.BASE_URL}text`}
-						>text<span class="nav-ja">雑記</span></a
-					>
-				</li>
-				<li class="nav-item">
-					<a href={`${import.meta.env.BASE_URL}about`}
-						>about<span class="nav-ja">略歴など</span></a
-					>
-				</li>
-			</ul>
-		</nav>
-	</header>
-	<slot />
-	<script define:vars={{ base: import.meta.env.BASE_URL }}>
-		const imageSources = [
-			base + "tori/tori_noble.png",
-			base + "tori/tori_noble2.png",
-			base + "tori/tori_noble3.png",
-			base + "tori/tori_noble4.png",
-			base + "tori/tori_noble5.png",
-			base + "tori/tori_noble6.png",
-			base + "tori/tori_noble7.png",
-			base + "tori/tori_noble8.png",
-			base + "tori/tori_noble9.png",
-		];
+			const container = document.getElementById("img-container");
+			function spawnImage() {
+				const randomSrc =
+					imageSources[
+						Math.floor(Math.random() * imageSources.length)
+					];
+				const img = document.createElement("img");
+				img.src = randomSrc;
+				img.classList.add("random-img");
+				img.style.width = "10vh";
+				img.style.height = "auto";
+				img.style.position = "absolute";
 
-		const container = document.getElementById("img-container");
-		function spawnImage() {
-			const randomSrc =
-				imageSources[Math.floor(Math.random() * imageSources.length)];
-			const img = document.createElement("img");
-			img.src = randomSrc;
-			img.classList.add("random-img");
-			img.style.width = "65px";
-			img.style.height = "auto";
-			img.style.position = "absolute";
+				const randomX = Math.random() * window.innerWidth;
+				const randomY = Math.random() * window.innerHeight;
 
-			// 画面内のランダムな位置
-			const randomX = Math.random() * window.innerWidth;
-			const randomY = Math.random() * window.innerHeight;
+				img.style.left = `${randomX}px`;
+				img.style.top = `${randomY}px`;
 
-			img.style.left = `${randomX}px`;
-			img.style.top = `${randomY}px`;
+				container.appendChild(img);
+			}
+			let intervalId = null;
+			let timeoutId = null;
 
-			container.appendChild(img);
-		}
-		// 3. 30秒後、3秒（3000ミリ秒）ごとに画像を増やす
-		let intervalId = null;
-		let timeoutId = null;
+			function startSpawning() {
+				timeoutId = setTimeout(function () {
+					intervalId = setInterval(spawnImage, 3000);
+				}, 30000);
+			}
 
-		function startSpawning() {
-			timeoutId = setTimeout(function () {
-				intervalId = setInterval(spawnImage, 2500);
-			}, 25000);
-		}
+			function resetTimer() {
+				clearInterval(intervalId);
+				clearTimeout(timeoutId);
+				document
+					.querySelectorAll(".random-img")
+					.forEach((img) => img.remove());
+				startSpawning();
+			}
 
-		function resetTimer() {
-			clearInterval(intervalId);
-			clearTimeout(timeoutId);
-			document
-				.querySelectorAll(".random-img")
-				.forEach((img) => img.remove());
 			startSpawning();
-		}
 
-		// 最初の起動
-		startSpawning();
-
-		// 操作を検知したらリセット
-		window.addEventListener("click", resetTimer);
-		window.addEventListener("mousemove", resetTimer);
-		window.addEventListener("keydown", resetTimer);
-		window.addEventListener("scroll", resetTimer);
-		window.addEventListener("touchstart", resetTimer);
-
-		// // 4. 画面クリックでリセットする処理
-		// window.addEventListener("click", function () {
-		// 	document
-		// 		.querySelectorAll(".random-img")
-		// 		.forEach((img) => img.remove());
-		// 	clearInterval(intervalId);
-		// 	startSpawning();
-		// });
-	</script>
-	<!-- ↑鳥、一旦邪魔だから消しておく -->
-	<footer><p class="footer">&copy;Nodoka Ibayashi</p></footer>
-</body>
+			window.addEventListener("click", resetTimer);
+			window.addEventListener("mousemove", resetTimer);
+			window.addEventListener("keydown", resetTimer);
+			window.addEventListener("scroll", resetTimer);
+			window.addEventListener("touchstart", resetTimer);
+		</script>
+		<footer><p class="footer">&copy;Nodoka Ibayashi</p></footer>
+	</body>
+</html>
 
 <style>
 	@font-face {
 		font-family: "Nodoka";
-		src: url("../../public/fonts/Nodoka-Regular.woff2") format("woff2");
+		src: url("/fonts/Nodoka-Regular.woff2") format("woff2");
 		font-weight: normal;
 		font-style: normal;
+		/* "Nodoka" font created by Norihito Ohara */
 	}
 	#img-container {
-		position: fixed; /* コンテナ自体はfixedで画面全体をカバー */
+		position: fixed;
 		top: 0;
 		left: 0;
 		width: 100%;
 		height: 100%;
 		inset: 0;
 		overflow: hidden;
-		pointer-events: none; /* クリックを下のコンテンツに通す */
+		pointer-events: none;
 		z-index: 100;
 	}
 	html,
@@ -180,8 +219,6 @@
 		font-weight: 500;
 		font-style: normal;
 		background-color: #b9b9b9;
-
-		/* cursor: pointer; */
 	}
 	.random-img {
 		position: absolute;
@@ -196,10 +233,18 @@
 		padding-right: 2rem;
 		margin-bottom: 15rem;
 	}
+
+	@media screen and (max-width: 768px) {
+		header {
+			padding-top: 1.5rem;
+			padding-left: 1.5rem;
+			padding-right: 1.5rem;
+		}
+	}
+
 	h1 {
 		font-family: "Nodoka", sans-serif;
 		font-size: 36px;
-		/* letter-spacing: 0.01em; */
 		font-weight: 500;
 		line-height: 1em;
 		margin-bottom: 20px;
@@ -207,7 +252,6 @@
 	@media screen and (max-width: 768px) {
 		h1 {
 			font-size: 28px;
-			/* letter-spacing: 0.01em; */
 			font-weight: 500;
 			line-height: 1em;
 			margin-bottom: 0.45em;

@@ -18,6 +18,15 @@ main {
     padding-right: 2rem;
 }
 
+
+@media screen and (max-width: 768px) {
+    main {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+}
+
+
 /* ソート */
 
 main .blog .filter-bar {
@@ -28,6 +37,7 @@ main .blog .filter-bar {
 }
 
 main .blog .filter-btn {
+    font-family: "aktiv-grotesk", "dnp-shuei-gothic-gin-std", sans-serif;
     font-size: 0.75rem;
     font-weight: 500;
     letter-spacing: 0.06em;
@@ -56,6 +66,8 @@ main .blog .filter-btn.active {
     margin-bottom: 8em;
 }
 
+
+
 .blog-contains .blog-article .blog-date {
     grid-column-start: 1;
     grid-column-end: 1;
@@ -69,7 +81,6 @@ main .blog .filter-btn.active {
 .blog-contains .blog-article .text-btn-wrapper {
     grid-column-start: 5;
     grid-column-end: 12;
-
     --line-h: 2em;
     line-height: var(--line-h);
     /* --card-bg: #b9b9b9; */
@@ -90,7 +101,6 @@ main .blog .filter-btn.active {
     .blog-contains .blog-article .text-btn-wrapper {
         grid-column-start: 5;
         grid-column-end: 12;
-
         --line-h: 2em;
         line-height: var(--line-h);
         /* --card-bg: #b9b9b9; */
@@ -103,8 +113,8 @@ main .blog .filter-btn.active {
         display: flex;
         flex-direction: column;
         /* grid-template-columns: repeat(12, 1fr); */
-        gap: 2em;
-        margin-bottom: 8em;
+        gap: 1.5rem;
+        margin-bottom: 6rem;
     }
 }
 
@@ -131,6 +141,7 @@ main .blog .filter-btn.active {
 /* 展開状態：制限を解除 */
 .blog-contains .blog-article.is-expanded .main-text {
     max-height: none;
+    overflow: hidden;
 }
 
 /* Read Moreボタン */
@@ -159,39 +170,68 @@ main .blog .filter-btn.active {
 
 
 .wrapper .blog-contains .blog-article .title-tag-wrapper .blog-title {
-    font-size: 18px;
+    font-size: 1.125rem;
     letter-spacing: 0.075em;
     line-height: 1.444;
     font-weight: 500;
-    margin-top: -0.222em;
-    padding-bottom: 0.277em;
+    margin-top: -0.24975em;
+    padding-bottom: 0.277rem;
     font-feature-settings: "palt" 1;
 }
 
+@media screen and (max-width: 768px) {
+    .wrapper .blog-contains .blog-article .title-tag-wrapper .blog-title {
+        margin-top: 0;
+    }
+}
+
+
 .wrapper .blog-contains .blog-article .main-text,
 .wrapper .blog-contains .blog-article .main-text .m-t-paragraph {
-    font-size: 15px;
+    font-size: 0.9375rem;
     text-align: justify;
     word-break: normal;
     font-feature-settings: "chws" 1;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.02em;
     line-height: 1.867;
     font-weight: 400;
-    margin-top: -0.4335em;
+    margin-top: -0.20320312rem;
     display: block;
     position: relative;
 }
+
+@media screen and (max-width: 768px) {
+
+    .wrapper .blog-contains .blog-article .main-text,
+    .wrapper .blog-contains .blog-article .main-text .m-t-paragraph {
+        margin-top: 0;
+    }
+}
+
+
+.wrapper .blog-contains .blog-article .main-text .m-t-paragraph a {
+    color: #000;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+.wrapper .blog-contains .blog-article .main-text .m-t-paragraph a:hover {
+    color: #fff;
+}
+
+
+
 
 
 .wrapper .blog-contains .blog-article .sub-text {
     font-size: 0.75rem;
     color: #646464;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.06em;
     line-height: 1.692;
 }
 
 .wrapper .blog-contains .blog-article .blog-date {
-    font-size: 13px;
+    font-size: 0.8125rem;
     color: #646464;
     letter-spacing: 0.07em;
     line-height: 1.692;

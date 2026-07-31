@@ -1077,6 +1077,46 @@ function mouseWheel(event) {
     scrollY += event.delta; //スクロール量を追加する
   }
 }
+
+
+//--------------------------------------------------
+//スマホのタッチ操作対応
+//--------------------------------------------------
+let touchPrevY = 0;      //直前のタッチY座標（スクロール量の算出に使う）
+let isTouchDragging = false; //ドラッグ（スクロール）中かどうか
+
+function touchStarted() {
+  //タップ位置はp5.jsが自動的にmouseX/mouseYへ反映済みなので、
+  //既存のクリック処理（mousePressed）をそのまま呼び出す
+  if (touches.length > 0) {
+    touchPrevY = touches[0].y;
+    isTouchDragging = true;
+  }
+  mousePressed();
+  return false; //ブラウザ標準のスクロール・ズームを止める
+}
+
+function touchMoved() {
+  if (isTouchDragging && touches.length > 0) {
+    let currentY = touches[0].y;
+    let delta = touchPrevY - currentY; //mouseWheelのevent.deltaと同じ符号に合わせる
+    if (mode == 1 && toukei == true) {
+      scrollY += delta;
+    } else if (mode == 2) {
+      scrollY += delta;
+    }
+    touchPrevY = currentY;
+  }
+  return false; //ブラウザ標準のスクロール・ズームを止める
+}
+
+function touchEnded() {
+  isTouchDragging = false;
+  mouseReleased();
+  return false; //ブラウザ標準のスクロール・ズームを止める
+}
+
+
 function buttonSelectionChanged() {
 
   if (curPlace && curPlace.img != null) {

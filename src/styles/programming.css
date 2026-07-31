@@ -89,7 +89,7 @@
 
 .modal-title {
     color: #fff;
-    font-size: 18px;
+    font-size: 0.9375rem;
     font-weight: 500;
     padding: 1rem 0 0.5rem;
     margin: 0;
@@ -97,9 +97,8 @@
 
 .modal-caption {
     color: #fff;
-    font-size: 15px;
+    font-size: 0.8125rem;
     font-weight: 400;
-
     padding: 0;
     line-height: 1.867;
     font-feature-settings: "palt" 1;

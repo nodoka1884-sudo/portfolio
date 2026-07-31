@@ -5,11 +5,16 @@ import "../../styles/work.css";
 import "../../styles/programming_sotsusei.css";
 ---
 
-<Layout>
+<Layout
+  title="痕跡のダイヤグラム"
+  description="人々が残した痕跡を分析・分類・アーカイブし、それをもとに人の行動をシミュレーションしました。"
+  ogType="article"
+  ogImage="/imgs/2022konseki/5_ program.webp"
+>
   <main>
     <div class="top-img">
       <img
-        src={`${import.meta.env.BASE_URL}imgs/2022konseki/1_zentai_top.webp`}
+        src={`${import.meta.env.BASE_URL}imgs/2022konseki/5_ program.webp`}
         alt="痕跡のダイヤグラム"
       />
     </div>
@@ -34,18 +39,18 @@ import "../../styles/programming_sotsusei.css";
           />
           「ムサビ生の痕跡」というテーマで、人による明らかな加工が見られるもの、周囲の環境から明らかに不自然であるものを「痕跡」とし、大学構内に放置されているものを調査、分析・分類しています。<br
           />
-          作品構成<br />
-          ・痕跡のマッピングと統計<br />
-          ・ムサビにおける傘忘れ危険度<br />
+          作品構成は、<br />
+          1.痕跡のマッピングと統計<br />
+          2.ムサビにおける傘忘れ危険度<br /><br />
 
-          痕跡のマッピングと統計<br />
+          1.痕跡のマッピングと統計<br />
           見つけたものを一覧できるアーカイブかつ、痕跡が残される要因（忘れ物、制作活動の痕跡…etc.）、<br
           />
           残された「痕跡」の種類( 学校の備品、日用品…etc.）の2軸で統計を表示しています。<br
           />
           ムサビ構内のどこにあったのかから見ることができる「地図から見る」モード、痕跡の写真から見る「写真から見る」モード、どんな種類の痕跡がどれだけあったのかを示す「統計から見る」モードの3つがあります。<br
           />
-          ムサビにおける傘忘れ危険度<br />
+          2.ムサビにおける傘忘れ危険度<br />
           リサーチしたものの中から「忘れられた傘」に着目し、ムサビのどの場所にどれだけ傘が忘れられているのかを同心円の大きさに比例させマッピングし、それをその場所の「傘の忘れやすさ度」として変換しています。<br
           />
           また、実際にある日の行動経路にそれを当てはめシミュレーションしたものを表示しています。<br
@@ -53,10 +58,6 @@ import "../../styles/programming_sotsusei.css";
         </p>
       </div>
       <div class="work-imgs">
-        <img
-          src={`${import.meta.env.BASE_URL}imgs/2022konseki/1_zentai.webp`}
-          alt="a"
-        />
         <button
           class="sketch-open-btn"
           id="open-sketch-btn"
@@ -67,6 +68,10 @@ import "../../styles/programming_sotsusei.css";
             alt=""
           />
         </button>
+        <img
+          src={`${import.meta.env.BASE_URL}imgs/2022konseki/1_zentai.webp`}
+          alt="a"
+        />
       </div>
     </section>
     <div class="sketch-modal" id="sketch-modal" hidden>

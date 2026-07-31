@@ -1,47 +1,48 @@
 <!DOCTYPE html>
 <html lang="">
+
 <head>
   <meta charset="utf-8">
   <title>p5.js example</title><!--ページタイトル-->
-  <style> body {padding: 0; margin: 0;} </style>
-  <link rel="stylesheet" type="text/css" href="./style.css"><!--スタイルシートファイルへのリンク-->
-  <script src="../p5.min.js"></script>
-  <!--    <script src="../addons/p5.sound.min.js"></script> --><!--サウンドライブラリを使うにはサーバ上で動かすことが必要-->
-  <script src="Meishi.js"></script><!--スケッチファイルへのリンク-->
-  <script src="MeishiGroup.js"></script><!--スケッチファイルへのリンク-->
-  <script src="FieldSet.js"></script><!--スケッチファイルへのリンク-->
-  <script src="Sentence.js"></script><!--スケッチファイルへのリンク-->
-  <script src="FieldGroup.js"></script><!--スケッチファイルへのリンク-->
-  <script src="ConvexHull.js"></script><!--スケッチファイルへのリンク-->
-  <script src="sketch.js"></script><!--スケッチファイルへのリンク-->
+  <style>
+    body {
+      padding: 0;
+      margin: 0;
+    }
+  </style>
+  <link rel="stylesheet" type="text/css" href="./styleTsukaikata.css"><!--スタイルシートファイルへのリンク-->
+
   <!--以下、iOSの対応-->
-  <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1">
+  <meta name="viewport"
+    content="width=device-width, user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1">
   <meta name="apple-mobile-web-app-title" content="p5.js example" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <preference name="DisallowOverscroll" value="true" />
 </head>
+
 <body>
   <div class="hamburger-menu">
-  <input type="checkbox" id="menu-btn-check">
-  <label for="menu-btn-check" class="menu-btn"><span></span></label>
-  <div class="menu-content">
-    <ul>
-      <li>
-        <a href="../ibayashi_sotsusei_slide_0326">TOPページへ</a>
-      </li>
-      <li>
-        <a href="javascript:history.back()">プログラムへ戻る</a>
-      </li>
-      <li>
-          <a href="./demo.html" >デモンストレーション</a>
+    <input type="checkbox" id="menu-btn-check">
+    <label for="menu-btn-check" class="menu-btn"><span></span></label>
+    <div class="menu-content">
+      <ul>
+        <li>
+          <a href="../ibayashi_sotsusei_slide/index.html">TOPページへ</a>
+        </li>
+        <li>
+          <a href="javascript:history.back()">プログラムへ戻る</a>
+        </li>
+        <li>
+          <a href="./demo.html">デモンストレーション</a>
         </li>
 
 
-    </ul>
-</div>
-  <div class="tsukaikata">
-    <img src="./imgs/tsukaikata.jpg">
-  </div>
+      </ul>
+    </div>
+    <div class="tsukaikata">
+      <img src="./imgs/tsukaikata.webp">
+    </div>
 </body>
+
 </html>
