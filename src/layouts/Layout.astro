@@ -69,7 +69,7 @@ const ogImageURL = new URL(ogImage, Astro.site);
 			href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
 			rel="stylesheet"
 		/>
-		<script>
+		<script is:inline>
 			(function (d) {
 				var config = {
 						kitId: "oxi6cxl",
@@ -105,23 +105,25 @@ const ogImageURL = new URL(ogImage, Astro.site);
 	<body>
 		<div id="img-container"></div>
 		<header>
-			<h1><a href={import.meta.env.BASE_URL}>Nodoka Ibayashi</a></h1>
+			<h1>
+				<a href={import.meta.env.BASE_URL}>Nodoka Ibayashi</a>
+			</h1>
 			<nav>
 				<ul class="nav-wrapper">
 					<li class="nav-item">
-						<a href={import.meta.env.BASE_URL}
-							>works<span class="nav-ja">制作物</span></a
-						>
+						<a href={import.meta.env.BASE_URL}>
+							works<span class="nav-ja">制作物</span>
+						</a>
 					</li>
 					<li class="nav-item">
-						<a href={`${import.meta.env.BASE_URL}text`}
-							>text<span class="nav-ja">雑記</span></a
-						>
+						<a href={`${import.meta.env.BASE_URL}text`}>
+							text<span class="nav-ja">雑記</span>
+						</a>
 					</li>
 					<li class="nav-item">
-						<a href={`${import.meta.env.BASE_URL}about`}
-							>about<span class="nav-ja">略歴など</span></a
-						>
+						<a href={`${import.meta.env.BASE_URL}about`}>
+							about<span class="nav-ja">略歴など</span>
+						</a>
 					</li>
 				</ul>
 			</nav>
@@ -187,7 +189,9 @@ const ogImageURL = new URL(ogImage, Astro.site);
 			window.addEventListener("scroll", resetTimer);
 			window.addEventListener("touchstart", resetTimer);
 		</script>
-		<footer><p class="footer">&copy;Nodoka Ibayashi</p></footer>
+		<footer>
+			<p class="footer">&copy;Nodoka Ibayashi</p>
+		</footer>
 	</body>
 </html>
 
